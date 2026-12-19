@@ -1,9 +1,84 @@
 {
-  "syncedAt": "2026-12-14T22:21:20.178Z",
+  "syncedAt": "2026-12-19T01:45:08.123Z",
   "seller": "979497-db-custom-garage",
-  "auctionTypes": [],
+  "auctionTypes": [
+    "311"
+  ],
   "excludedAuctionTypes": [
     "1157"
   ],
-  "lots": []
+  "lots": [
+    {
+      "id": "109487170",
+      "url": "https://www.catawiki.com/en/l/109487170-hummer-h3-no-reserve-2006",
+      "name": "2006 Hummer H3",
+      "type": "Youngtimer Car Auction · ends 28 Dec",
+      "description": "HIGHLIGHTS:\n• 2006 American Hummer H3 off-roader\n• Custom bodywork with pinstriping decoration and a new windscreen\n• Well-preserved two-tone black and tan leather interior\n• Fitted with BF Goodrich off-road tires in good condition\n• Comes with Danish documentation (registered as a commercial vehicle with tax benefits in Denmark)\n\nHISTORY/OVERVIEW:\nIntroduced in 2005 as a more compact and agile model than the earlier H1 and H2, the Hummer H3 retained the muscular design and off-road capability of the American marque, while adopting the GMT355 body-on-frame platform and permanent all-wheel drive. The example offered here dates from 2006, features custom exterior pinstriping and is currently registered with Danish documents.\n\nBODYWORK/PAINTWORK:\nThe bodywork is in good overall condition and is enhanced by pinstriping; the windscreen has been replaced with a new one. Please note that one running board has a broken bracket that needs to be welded. The wheels need restoration or repainting, while there is a spot of rust on the chassis that needs attention.\n\nINTERIOR:\nThe cabin features two-tone black and tan leather upholstery (with tan piping) on the front seats and rear bench, as well as matching tan leather inserts on the door panels. The dark dashboard incorporates a centre console with a satin finish, factory radio, rotary climate controls, automatic transmission selector and a four-spoke multifunction steering wheel bearing the H3 badge. Overall, the interior appears well-preserved and tidy, with slight creasing from use on the front seat bolsters and normal signs of wear on the floor mats.\n\nMECHANICAL:\nThe engine and gearbox are in good order and work properly, with no engine or warning lights illuminated on the instrument panel. The vehicle is fitted with BF Goodrich tires in good condition.\n\nDOCUMENTS:\nThe vehicle comes with Danish documentation and is registered as a commercial vehicle with tax benefits in Denmark.\n\nThe vehicle may be viewed and collected by appointment.",
+      "price": 4200,
+      "images": [
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/a/7/3/a73a409e-010b-459c-a3f1-3cba4221ba81.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/7/0/3/7035577f-345e-4050-b60d-ba55f123f26c.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/3/2/b/32b38361-441a-4abb-a17f-00dd38293162.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/f/5/b/f5b7b548-dc4d-43de-8769-2b8a35cca586.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/3/1/4/3149bbfd-8a65-4807-ab9f-c1ec5942624b.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/e/6/d/e6d761ba-d8ce-4f89-96b4-d7ba7b364c0d.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/3/9/7/39709694-ce90-48c8-bb40-a15094ec0518.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/9/9/e/99e48b5a-ed2b-4afb-aad8-07e8eecbdb02.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/f/f/e/ffecfe11-6bbd-48dd-abf3-c3feb02e384a.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/8/5/6/856e5ead-e853-48a3-966a-10fe1ae19b13.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/3/d/9/3d975ff6-eda9-42aa-a953-d865c723c081.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/2/e/f/2ef80847-0f06-492f-8fd6-780ce3b38870.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/b/c/e/bce3e69e-7d49-4d23-8371-7f675431a0e6.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/1/3/2/13216f56-f9f7-459a-87c9-3f6daa1c0ffd.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/7/a/1/7a19e835-e898-4265-9b39-f6a412798aac.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/f/7/f/f7f34517-00b2-44d7-ba3d-c4ab6c7be99e.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/d/1/f/d1f8f617-b101-4c43-8f18-606f73050cf9.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/f/7/6/f76ebb86-11fc-4e32-a7de-a8d82bb0a8d0.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/f/c/e/fceb46c0-384b-451e-a4cd-7413d74c8c57.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/9/4/7/94736060-9446-451f-bb89-9abc10424aab.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/8/9/c/89c81848-5f49-4771-a064-72206855fa80.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/9/e/3/9e36eb6b-6603-4177-a2aa-4bcc71f3868f.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/4/d/d/4dde2d09-7270-4b3d-8ed2-c0656a4f7a17.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/3/3/6/336c9f05-b7ab-48bc-b831-aa3bff5ad812.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/9/8/9/9890455b-d477-4eeb-b33a-cb4dabf7d08d.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/6/8/7/687545e4-7776-4e22-bb1e-4851ee711887.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/d/4/e/d4e6fc08-7b08-4c6d-b34d-0aa6a9ad63f0.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/d/8/a/d8a42964-ba0c-4854-a85f-1848b9cdb0d0.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/b/2/f/b2f427de-2ac0-461a-9111-ca641b1cda1c.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/3/6/5/3655b5ae-6146-4845-9882-b3435da5a25e.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/d/8/d/d8de8ac8-c264-43d8-b971-37b7f1355a24.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/f/b/2/fb2e8051-4277-45df-a459-ab130a199765.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/c/4/9/c49d8b70-18e8-43ed-9bfd-0898aa931bb4.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/e/3/a/e3ae66d0-69ff-426a-be9b-d19d02550996.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/4/7/f/47f081ed-97dc-465c-8e10-fe78fc32d9a5.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/4/5/3/453b785a-4618-41b7-8ccd-0ca819f9cce0.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/6/3/c/63c61c91-7694-49b6-9f5b-18934a85fe13.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/4/a/0/4a0e38fc-67e2-4bdb-bf3a-208a90271c41.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/9/7/4/974ac04b-5d18-43f3-862b-376677c5ccb8.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/1/c/5/1c51b0af-9c28-40fa-af12-44342ca6d3a4.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/f/b/1/fb152e93-d72a-4f32-bf9c-ffd65bd92183.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/9/7/c/97caee83-2d8d-48bd-9d8b-e78c56764939.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/a/8/0/a80152b2-97a3-4074-a356-3d66e9a42277.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/e/9/f/e9fe4030-b2af-4cc8-adcf-0ea7910ac825.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/17/6/f/d/6fd21e3e-5d59-422e-82f5-d9f00d14d02b.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/25/d/3/1/d3171794-351d-4fc8-a26f-d3761983640d.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/25/9/b/3/9b39232b-4b93-4ef0-ba65-ba864ff2e68f.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/5/a/8/5a83bc8d-4cb7-409b-bc37-83e43e6055cc.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/3/8/3/3838b438-e1c7-4822-93d7-d02a98925f03.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/6/e/0/6e038ca0-837b-4bdc-a875-7a41e148357c.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/6/7/e/67e8acc9-bef0-48c4-ac60-10e9e917fba8.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/1/c/9/1c9b7a7c-f9f1-4368-a570-7434891c4659.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/7/e/9/7e9ee7f4-c487-412c-bda8-1c47bc3b8d63.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/5/7/1/57194f7c-e570-4034-aa23-e33370e7b0b0.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/6/f/b/6fb5da79-a109-4c8e-95a0-c70a7ad0d421.jpg",
+        "https://assets.catawiki.com/image/cw_normal/plain/assets/catawiki/assets/2026/11/20/6/b/5/6b5eb7dd-b874-444f-a7dc-b6857a37340e.jpg"
+      ],
+      "vehicle": {
+        "make": "Hummer",
+        "model": "H3",
+        "year": "2006"
+      },
+      "order": 0
+    }
+  ]
 }
