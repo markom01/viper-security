@@ -107,7 +107,7 @@ service_fields: []
 vehicle_name: Mercedes-Benz S-Class
 seo:
   title: '{site_name} — Luxury Chauffeur & VIP Transport in {location1} & {location2}'
-  description: '{site_name} — luxury chauffeur & VIP transfers in {location1} and {location2}. Malaga, Malpensa & Bergamo airport transfers in a Mercedes-Benz S-Class, door to door.'
+  description: '{site_name} — luxury chauffeur & VIP transfers in {location1} and {location2}.Switzerland, Lugano, Zurich, Italy Malpensa & Bergamo airport transfers in a Mercedes-Benz S-Class, door to door.'
   theme_color: '#000000'
   image: /images/og-viper.webp
 branding:
@@ -130,7 +130,7 @@ labels:
   nav_bottomCta: Begin Your Journey
   nav_gallery: Gallery
   gallery_heading: Gallery
-  gallery_subheadline: Fleet, transfers and occasions across Marbella & Milano.
+  gallery_subheadline: Fleet, transfers and occasions across Switzerland , Italy and Montecarlo .
   marquee_text: Luxury Chauffeur & VIP Transport
   hero_learnMore: ''
   hero_exploreFleet: Our Services
