@@ -1,9 +1,9 @@
 jsonld:
-  org_name: '{site_name}'
+  org_name: ISI Security / Viper Security
   org_url: https://vipersecurity.ch
   org_logo: https://vipersecurity.ch/images/logo.svg
   org_description: Luxury chauffeur & VIP transport services in {location1} and {location2}.
-  phoneSpain: +34 670 038 541
+  phoneSpain: ''
   phoneItaly: +39 349 663 8171
   webSiteName: VIPER Security
   webSiteUrl: https://vipersecurity.ch
