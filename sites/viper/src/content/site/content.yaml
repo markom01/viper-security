@@ -1,143 +1,128 @@
 jsonld:
-  org_name: "{site_name}"
+  org_name: '{site_name}'
   org_url: https://vipersecurity.ch
   org_logo: https://vipersecurity.ch/images/logo.svg
   org_description: Luxury chauffeur & VIP transport services in {location1} and {location2}.
-  webSiteName: VIPER Security
-  webSiteUrl: https://vipersecurity.ch
   phoneSpain: +34 670 038 541
   phoneItaly: +39 349 663 8171
+  webSiteName: VIPER Security
+  webSiteUrl: https://vipersecurity.ch
   privacy_policy: https://vipersecurity.ch/privacy-policy
 booking_data:
   spain:
-    label: Costa del Sol — Marbella
-    short_label: Marbella
-    region: Costa del Sol
+    label: ''
+    short_label: ''
+    region: ''
     services:
       - name: Airport Transfer
         routes:
-          - route: Malaga Airport → Marbella
-            price: €280
-          - route: Malaga Airport → Puerto Banús
-            price: €300
-          - route: Malaga Airport → Estepona
+          - route: Lugano -Milano
             price: €350
-          - route: Malaga Airport → Sotogrande
-            price: €380
-          - route: Malaga Airport → Gibraltar
-          - route: Gibraltar Airport → Marbella
-            price: €400
-      - name: Yacht Transfer
-        routes:
-          - route: Puerto Banús Marina
-            price: ""
-          - route: Marbella Marina
-          - route: Estepona Marina
-          - route: Sotogrande Marina
-      - name: Villa Transfer
-        routes:
-          - route: Marbella — Villa Transfer
-      - name: Business Travel
-        routes:
-          - route: Marbella — Corporate & Business
-      - name: Nightlife & Events
-        routes:
-          - route: Marbella — Nightlife & Events
-  italy:
-    label: Northern Italy & Alps — Milano
-    short_label: Milano
-    region: Northern Italy & Alps
-    services:
-      - name: Airport Transfer
-        routes:
-          - route: Malpensa Airport → Milano
-            price: €200
-          - route: Milano Airport → Lugano
-            price: €300
-          - route: Bergamo Airport → St. Moritz
+          - route: MilanoAirport → Lugano
             price: €350
-          - route: Malpensa Airport → Monaco
-            price: €500
           - route: Milano Airport → Zurich
-            price: €600
-          - route: Milano Airport → Nice
-          - route: Milano Airport → Lago di Garda
+            price: €700
+          - route: Milano Airport → Montecarlo
+            price: €1000
       - name: Yacht Transfer
         routes:
-          - route: Milano — Yacht Transfer
+          - route: Montecarlo Marina > Lugano
+            price: '1000'
+          - route: Montecarlo Marina > Zurich
+            price: '1200'
       - name: Villa Transfer
         routes:
-          - route: Milano — Villa Transfer
+          - route: Lugano > Zurich
+            price: '700'
       - name: Business Travel
         routes:
-          - route: Milano — Corporate & Business
+          - route: Lugano > Montecarlo
+            price: '1000'
       - name: Nightlife & Events
         routes:
-          - route: Milano — Nightlife & Events
-  # Dynamic form fields for the home hero booking form, matched by service name.
+          - route: Lugano > Milano
+            price: '500'
+  italy:
+    label: ''
+    short_label: ''
+    region: Milano
+    services:
+      - name: Luxury transfer
+        routes:
+          - route: Lugano > Milano
+            price: '400'
   service_fields:
-    - name: Airport Transfer
-      form_fields:
+    - form_fields:
         - label: Flight number
-          placeholder: e.g. BA 349
           name: flight_number
+          placeholder: e.g. BA 349
         - label: Passengers
-          placeholder: e.g. 2
           name: passengers
+          placeholder: e.g. 2
+          side: right
           type: number
-          side: right
-    - name: Yacht Transfer
-      form_fields:
+      name: Airport Transfer
+    - form_fields:
         - label: Yacht name
-          placeholder: Yacht name and berth, if known
           name: yacht_name
+          placeholder: Yacht name and berth, if known
         - label: Marina
-          placeholder: Pickup marina
           name: marina
-          type: location
+          placeholder: Pickup marina
           side: right
-    - name: Villa Transfer
-      form_fields:
+          type: location
+      name: Yacht Transfer
+    - form_fields:
         - label: Villa address
-          placeholder: Villa or hotel address
           name: villa_address
+          placeholder: Villa or hotel address
           type: location
         - label: Guests
-          placeholder: e.g. 4
           name: guests
-          type: number
-          side: right
-    - name: Business Travel
-      form_fields:
-        - label: Company
-          placeholder: Company name
-          name: company
-        - label: Meeting address
-          placeholder: Meeting address
-          name: meeting_address
-          type: location
-          side: right
-    - name: Nightlife & Events
-      form_fields:
-        - label: Venue or event
-          placeholder: Venue or event name
-          name: venue
-        - label: Hours on standby
           placeholder: e.g. 4
-          name: standby_hours
-          type: number
           side: right
+          type: number
+      name: Villa Transfer
+    - form_fields:
+        - label: Company
+          name: company
+          placeholder: Company name
+        - label: Meeting address
+          name: meeting_address
+          placeholder: Meeting address
+          side: right
+          type: location
+      name: Business Travel
+    - form_fields:
+        - label: Venue or event
+          name: venue
+          placeholder: Venue or event name
+        - label: Hours on standby
+          name: standby_hours
+          placeholder: e.g. 4
+          side: right
+          type: number
+      name: Nightlife & Events
+service_fields: []
 vehicle_name: Mercedes-Benz S-Class
 seo:
-  title: "{site_name} — Luxury Chauffeur & VIP Transport in {location1} & {location2}"
-  description: "{site_name} — luxury chauffeur & VIP transfers in {location1} and {location2}. Malaga, Malpensa & Bergamo airport transfers in a Mercedes-Benz S-Class, door to door."
+  title: '{site_name} — Luxury Chauffeur & VIP Transport in {location1} & {location2}'
+  description: '{site_name} — luxury chauffeur & VIP transfers in {location1} and {location2}. Malaga, Malpensa & Bergamo airport transfers in a Mercedes-Benz S-Class, door to door.'
+  theme_color: '#000000'
   image: /images/og-viper.webp
-  theme_color: "#000000"
 branding:
+  logo: ''
   luxury_without_limits: LUXURY WITHOUT LIMITS
   professional_discreet_reliable: Professional • Discreet • Reliable
 labels:
+  nav_home: ''
+  nav_about: ''
+  nav_services: ''
   nav_armoredVehicles: Vehicle Armoring
+  nav_luxuryCarsSale: ''
+  nav_fleet: ''
+  nav_howItWorks: ''
+  nav_pricing: ''
   nav_contact: Contact Us
   nav_stats: Why VIPER
   nav_membership: Membership
@@ -147,66 +132,59 @@ labels:
   gallery_heading: Gallery
   gallery_subheadline: Fleet, transfers and occasions across Marbella & Milano.
   marquee_text: Luxury Chauffeur & VIP Transport
-  # Read by service-page heroes/sections only (home labels stay un-normalized).
+  hero_learnMore: ''
   hero_exploreFleet: Our Services
   bottomCta_buttonFleet: Learn More
+  form_bookNow: ''
+  form_name: ''
+  form_phone: ''
+  form_date: ''
+  form_success: ''
+  form_error: ''
 about:
   heading: Discreet Luxury, Tailored to Every Journey
-  text: >-
-    "{site_name} delivers premium chauffeur-driven travel across {location1},
-    {location2}, and beyond. Our {vehicle} and professional English-speaking
-    chauffeur provide discreet, reliable transportation for airport transfers,
-    business travel, VIP events, yacht transfers, and exclusive experiences.
-    Every journey is tailored to your schedule with privacy, comfort, and
-    punctuality at our core."
+  text: '"{site_name} delivers premium chauffeur-driven travel across {location1}, {location2}, and beyond. Our {vehicle} and professional English-speaking chauffeur provide discreet, reliable transportation for airport transfers, business travel, VIP events, yacht transfers, and exclusive experiences. Every journey is tailored to your schedule with privacy, comfort, and punctuality at our core."'
   image: /images/cms/black-mercedes-s-class-by-stone-building.webp
   images:
     - /images/cms/black-mercedes-s-class-by-stone-building.webp
     - /images/cms/chauffeur-driving-mercedes-s-class.webp
 stats:
-  heading: "Why Choose VIPER Security"
-  subheading: >-
-    Every pickup flight-tracked, every journey quoted upfront, and every
-    ride driven to one standard — 24/7.
+  heading: Why Choose VIPER Security
+  subheading: Every pickup flight-tracked, every journey quoted upfront, and every ride driven to one standard — 24/7.
   image: /images/cms/chauffeur-driving-mercedes-s-class.webp
   items:
-    - label: "15"
+    - label: '15'
       title: Years Driving Experience
-    - label: "100"
+    - label: '100'
       title: Happy Clients
-    - label: "1"
+    - label: '1'
       title: Trusted Hand
-    - label: "24"
+    - label: '24'
       title: Availability
 howItWorksSteps:
-  - title: "Choose Location"
-    description: "Select your region — {location1_name} or {location2_name} — to see available services and routes."
-  - title: "Pick a Service"
-    description: "Choose from airport transfers, corporate travel, villa transfers, nightlife events, and more."
-  - title: "Select Destination"
-    description: "Pick your specific route and continue to booking."
+  - title: Choose Location
+    description: Select your region — {location1_name} or {location2_name} — to see available services and routes.
+    image: ''
+  - title: Pick a Service
+    description: Choose from airport transfers, corporate travel, villa transfers, nightlife events, and more.
+    image: ''
+  - title: Select Destination
+    description: Pick your specific route and continue to booking.
+    image: ''
 cta:
   heading: Your First Chauffeur Experience Just Got Better
-  text: >-
-    Experience the difference of professional chauffeur service. Our {vehicle}
-    and experienced chauffeur are ready to serve you across {location1},
-    {location2}, and the French Riviera.
+  text: Experience the difference of professional chauffeur service. Our {vehicle} and experienced chauffeur are ready to serve you across {location1}, {location2}, and the French Riviera.
   image: /images/cms/businessman-writing-in-rear-seat.webp
 bottomcta:
   heading: Ready to Begin Your Journey with Us?
   values:
     - title: Luxury Comfort
-      text: >-
-        Travel in the finest {vehicle} with leather interior, climate control, and
-        privacy glass — every ride is first class.
+      text: Travel in the finest {vehicle} with leather interior, climate control, and privacy glass — every ride is first class.
     - title: Reliable Service
-      text: >-
-        A professional English-speaking chauffeur, flight tracking for airport
-        pickups, and 24/7 availability ensure you arrive on time, every time.
+      text: A professional English-speaking chauffeur, flight tracking for airport pickups, and 24/7 availability ensure you arrive on time, every time.
     - title: Personal Travel
-      text: >-
-        From yacht transfers in Puerto Banús to corporate travel in {location2},
-        every itinerary is customized to your schedule and preferences.
-map_embed_url: "https://www.google.com/maps?q=Lugano,+Switzerland&output=embed"
+      text: From yacht transfers in Puerto Banús to corporate travel in {location2}, every itinerary is customized to your schedule and preferences.
+map_embed_url: https://www.google.com/maps?q=Lugano,+Switzerland&output=embed
+footer_company_info: ''
 fleetHeading: Ride Luxury, Every Time
 howItWorksHeading: How We Simplify Your Experience
