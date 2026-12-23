@@ -1,7 +1,7 @@
 jsonld:
-  org_name: ISI Security / Viper Security
+  org_name: ISI Security SA / Viper Security, Via Trevano 97, 6900 Lugano CH
   org_url: https://vipersecurity.ch
-  org_logo: https://vipersecurity.ch/images/logo.svg
+  org_logo: /images/cms/IMG_0329.jpeg
   org_description: Luxury chauffeur & VIP transport services in {location1} and {location2}.
   phoneSpain: ''
   phoneItaly: +39 349 663 8171
@@ -10,15 +10,15 @@ jsonld:
   privacy_policy: https://vipersecurity.ch/privacy-policy
 booking_data:
   spain:
-    label: ''
-    short_label: ''
-    region: ''
+    label: Lugano
+    short_label: Switzerland
+    region: Ticino
     services:
       - name: Airport Transfer
         routes:
           - route: Lugano -Milano
             price: €350
-          - route: MilanoAirport → Lugano
+          - route: Milano Airport → Lugano
             price: €350
           - route: Milano Airport → Zurich
             price: €700
