@@ -3,6 +3,6 @@ vehicle:
   model: Autobiography
   year: '2026'
 description: Armored B6 level .
-price: 3000000
+price: 300000
 images:
   - /images/cms/IMG_0377.jpeg
