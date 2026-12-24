@@ -174,8 +174,8 @@ export function assembleHome(args: AssembleHomeArgs): AssembleHomeResult {
     map_embed_url: siteGlobals.map_embed_url,
     footer_company_name: siteGlobals.footer_company_name,
     footer_vat_number: siteGlobals.footer_vat_number,
-    footer_phone: siteGlobals.footer_phone,
-    footer_email: siteGlobals.footer_email,
+    footer_phones: siteGlobals.footer_phones,
+    footer_emails: siteGlobals.footer_emails,
     footer_company_info: siteGlobals.footer_company_info,
   };
 
@@ -349,8 +349,8 @@ export function assembleService(
     map_embed_url: siteGlobals.map_embed_url,
     footer_company_name: siteGlobals.footer_company_name,
     footer_vat_number: siteGlobals.footer_vat_number,
-    footer_phone: siteGlobals.footer_phone,
-    footer_email: siteGlobals.footer_email,
+    footer_phones: siteGlobals.footer_phones,
+    footer_emails: siteGlobals.footer_emails,
     footer_company_info: siteGlobals.footer_company_info,
   };
 

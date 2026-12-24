@@ -1043,6 +1043,22 @@ collections:
               required: false,
             }
           - {
+              name: footer_phones,
+              label: "Footer Phones (tel: links)",
+              widget: list,
+              collapsed: true,
+              required: false,
+              field: { name: phone, label: Phone, widget: string },
+            }
+          - {
+              name: footer_emails,
+              label: "Footer Emails (mailto: links)",
+              widget: list,
+              collapsed: true,
+              required: false,
+              field: { name: email, label: Email, widget: string },
+            }
+          - {
               name: fleetHeading,
               label: "Fleet Section Heading",
               widget: string,

@@ -71,7 +71,7 @@ const brandName = isIsi ? "ISI Security" : (homeContent.hero?.brand_name ?? SITE
 // Use the CMS WhatsApp number when populated, otherwise the configured office
 // number, so sale cards keep their inquiry CTA.
 const whatsappPhone =
-  siteGlobals.jsonld?.phone || siteGlobals.jsonld?.phoneSpain || siteGlobals.footer_phone;
+  siteGlobals.jsonld?.phone || siteGlobals.jsonld?.phoneSpain || siteGlobals.footer_phones?.[0];
 const brandLogoSrc = isIsi ? "/images/cms/isi-logo.png" : undefined;
 // The hero form's WhatsApp greeting opens with jsonld.org_name ("Hi <name>!").
 // ISI has its own brand, so sections on its page get the ISI name; the layout's

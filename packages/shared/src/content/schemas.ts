@@ -386,11 +386,10 @@ export const siteGlobalsSchema = z.object({
    *  (`addressLinesFromMapEmbedUrl`) — only the company name and VAT live here. */
   footer_company_name: z.string().optional(),
   footer_vat_number: z.string().optional(),
-  /** Landline rendered as a plain `tel:` link (unlike `jsonld.phone`, which
-   *  becomes a `wa.me` link and therefore needs a mobile number). */
-  footer_phone: z.string().optional(),
-  /** Contact address rendered as a `mailto:` link in the footer. */
-  footer_email: z.string().optional(),
+  /** Contact numbers rendered as `tel:` links in the footer. */
+  footer_phones: z.array(z.string()).optional(),
+  /** Contact addresses rendered as `mailto:` links in the footer. */
+  footer_emails: z.array(z.string()).optional(),
   /** Legacy CMS-editable company/address block rendered under the footer logo.
    *  Used only when neither structured field is set; empty/omitted → block hidden. */
   footer_company_info: z.string().optional(),

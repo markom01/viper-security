@@ -183,7 +183,11 @@ bottomcta:
 # Street/city for the footer identity block derive from this URL's `q` param.
 map_embed_url: "https://www.google.com/maps?q=Via+Trevano+97,+6900+Lugano,+Switzerland&output=embed"
 footer_company_name: ISI Security SA
-footer_phone: "+41 91 941 00 01"
-footer_email: isi@isisecurity.ch
+footer_phones:
+  - "+41 91 941 00 01"
+  - "+39 349 663 8171"
+footer_emails:
+  - isi@isisecurity.ch
+  - vipersecurity@ikmail.com
 fleetHeading: Ride Luxury, Every Time
 howItWorksHeading: How We Simplify Your Experience

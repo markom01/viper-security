@@ -682,16 +682,20 @@ collections:
               required: false,
             }
           - {
-              name: footer_phone,
-              label: "Footer Phone (landline, rendered as tel: link)",
-              widget: string,
+              name: footer_phones,
+              label: "Footer Phones (tel: links)",
+              widget: list,
+              collapsed: true,
               required: false,
+              field: { name: phone, label: Phone, widget: string },
             }
           - {
-              name: footer_email,
-              label: "Footer Email (rendered as mailto: link)",
-              widget: string,
+              name: footer_emails,
+              label: "Footer Emails (mailto: links)",
+              widget: list,
+              collapsed: true,
               required: false,
+              field: { name: email, label: Email, widget: string },
             }
           - {
               name: fleetHeading,

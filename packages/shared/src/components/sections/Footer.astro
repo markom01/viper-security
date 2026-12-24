@@ -21,16 +21,16 @@ interface Props {
   footerCompanyName?: string;
   /** Structured footer identity: VAT number (rendered as "VAT number : <value>"). */
   footerVatNumber?: string;
-  /** Landline rendered as a plain `tel:` link (JSON-LD phones become `wa.me`). */
-  footerPhone?: string;
-  /** Contact address rendered as a `mailto:` link. */
-  footerEmail?: string;
+  /** Contact numbers rendered as `tel:` links (JSON-LD phones become `wa.me`). */
+  footerPhones?: string[];
+  /** Contact addresses rendered as `mailto:` links. */
+  footerEmails?: string[];
   /** Legacy company/address block under the logo. Used only when neither
    *  structured field is set. Falls back to pageContent.footer_company_info. */
   footerCompanyInfo?: string;
 }
 
-const { pageContent, footerItems, brandName, brandLogoSrc, brandLogoLight, tagline, phone, phoneItaly, phoneSpain, phoneSpainWhatsapp, social, footerCompanyName: footerCompanyNameProp, footerVatNumber: footerVatNumberProp, footerPhone: footerPhoneProp, footerEmail: footerEmailProp, footerCompanyInfo: footerCompanyInfoProp } = Astro.props as Props;
+const { pageContent, footerItems, brandName, brandLogoSrc, brandLogoLight, tagline, phone, phoneItaly, phoneSpain, phoneSpainWhatsapp, social, footerCompanyName: footerCompanyNameProp, footerVatNumber: footerVatNumberProp, footerPhones: footerPhonesProp, footerEmails: footerEmailsProp, footerCompanyInfo: footerCompanyInfoProp } = Astro.props as Props;
 import STRINGS from "../../config/strings";
 import { resolveLabels } from "../../config/labels";
 import { addressLinesFromMapEmbedUrl } from "../../lib/map-address";
@@ -59,8 +59,8 @@ const phoneSep = s.footer.phoneSeparator;
 // hidden when the site provides neither (e.g. VIPER until it has data).
 const footerCompanyName = (footerCompanyNameProp ?? pageContent?.footer_company_name ?? "").trim();
 const footerVatNumber = (footerVatNumberProp ?? pageContent?.footer_vat_number ?? "").trim();
-const footerPhone = (footerPhoneProp ?? pageContent?.footer_phone ?? "").trim();
-const footerEmail = (footerEmailProp ?? pageContent?.footer_email ?? "").trim();
+const footerPhones = (footerPhonesProp ?? pageContent?.footer_phones ?? []).map((v) => v.trim()).filter(Boolean);
+const footerEmails = (footerEmailsProp ?? pageContent?.footer_emails ?? []).map((v) => v.trim()).filter(Boolean);
 const legacyFooterCompanyInfo = (footerCompanyInfoProp ?? pageContent?.footer_company_info ?? "").trim();
 const derivedAddressLines = addressLinesFromMapEmbedUrl(pageContent?.map_embed_url);
 const structuredFooterBlock = (footerCompanyName || footerVatNumber)
@@ -91,16 +91,20 @@ const isAllowedMapUrl = (u?: string) => {
           {footerCompanyInfo ? (
             <p class="footer-company-info">{footerCompanyInfo}</p>
           ) : null}
-          {(footerPhone || footerEmail) ? (
-            <p class="footer-company-info footer-company-contact">
-              {footerPhone ? (
-                <a href={`tel:${cleanPhone(footerPhone)}`} class="phone-wa-link">{footerPhone}</a>
-              ) : null}
-              {footerPhone && footerEmail ? <span aria-hidden="true"> · </span> : null}
-              {footerEmail ? (
-                <a href={`mailto:${footerEmail}`} class="phone-wa-link">{footerEmail}</a>
-              ) : null}
-            </p>
+          {(footerPhones.length || footerEmails.length) ? (
+            <div class="footer-company-info footer-company-contact">
+              {Array.from({ length: Math.max(footerPhones.length, footerEmails.length) }).map((_, i) => {
+                const phone = footerPhones[i];
+                const email = footerEmails[i];
+                return (phone || email) ? (
+                  <p class="footer-contact-row">
+                    {phone ? <a href={`tel:${cleanPhone(phone)}`} class="phone-wa-link">{phone}</a> : null}
+                    {phone && email ? <span aria-hidden="true"> · </span> : null}
+                    {email ? <a href={`mailto:${email}`} class="phone-wa-link">{email}</a> : null}
+                  </p>
+                ) : null;
+              })}
+            </div>
           ) : null}
           <p class="pure-text">
             {
@@ -225,6 +229,9 @@ const isAllowedMapUrl = (u?: string) => {
   }
   .footer-company-contact {
     margin-top: 4px;
+  }
+  .footer-contact-row {
+    margin: 0;
   }
   .phone-wa-link {
     color: inherit;

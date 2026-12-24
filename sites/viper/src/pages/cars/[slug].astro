@@ -78,7 +78,7 @@ const pageContent = { ...seoContent, labels };
 
 const brandName = homeContent.hero?.brand_name ?? SITE_NAME;
 const whatsappPhone =
-  siteGlobals.jsonld?.phone || siteGlobals.jsonld?.phoneSpain || siteGlobals.footer_phone;
+  siteGlobals.jsonld?.phone || siteGlobals.jsonld?.phoneSpain || siteGlobals.footer_phones?.[0];
 const primaryImage = d.images?.[0] ?? d.image;
 const waHref = listingWhatsAppHref({
   phone: whatsappPhone,

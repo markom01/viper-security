@@ -241,10 +241,10 @@ export interface PageContent {
   /** Structured footer identity; address lines derive from `map_embed_url`. */
   footer_company_name?: string;
   footer_vat_number?: string;
-  /** Landline rendered as a `tel:` link (jsonld phones render as `wa.me`). */
-  footer_phone?: string;
-  /** Contact address rendered as a `mailto:` link in the footer. */
-  footer_email?: string;
+  /** Contact numbers rendered as `tel:` links in the footer. */
+  footer_phones?: string[];
+  /** Contact addresses rendered as `mailto:` links in the footer. */
+  footer_emails?: string[];
   /** Legacy company/address block rendered under the footer logo.
    *  Used only when neither structured field is set; absent/empty → hidden. */
   footer_company_info?: string;
