@@ -1,0 +1,7 @@
+vehicle:
+  make: LEXUS
+  model: LX700h B6 Armored
+description: B6 Level Armored
+price: 300000
+images:
+  - /images/cms/IMG_0375.jpeg
