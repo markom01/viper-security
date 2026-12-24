@@ -1,0 +1,15 @@
+vehicle:
+  make: MERCEDES-BENZ
+  model: G 63 AMG B6 Armored
+description: G 63 AMG B6 Level Armored
+price: 330000
+images:
+  - /images/cms/IMG_0391.jpeg
+  - /images/cms/IMG_0404.jpeg
+  - /images/cms/IMG_0393.jpeg
+  - /images/cms/IMG_0405.jpeg
+  - /images/cms/IMG_0406.jpeg
+  - /images/cms/IMG_0407.jpeg
+  - /images/cms/IMG_0408.jpeg
+  - /images/cms/IMG_0403.jpeg
+  - /images/cms/IMG_0402.jpeg
