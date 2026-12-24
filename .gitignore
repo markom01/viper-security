@@ -31,6 +31,7 @@ probe-*.mjs
 serve*.mjs
 ss.mjs
 *.png
+!sites/viper/public/images/cms/isi-logo.png
 dbc-home-services-sheet.yml
 
 # Local secrets — never commit (e.g. INFOMANIAK_API_TOKEN)
