@@ -1,0 +1,175 @@
+---
+/**
+ * Shared per-listing detail view used by both sites' `/cars/[slug]` routes.
+ * Layout/chrome stays with the site page; this component owns the listing
+ * media, details, actions, and styles so VIPER and DBC cannot drift.
+ */
+import ImageCarousel from "./ImageCarousel.astro";
+import ZoomImage from "./ZoomImage.astro";
+import type { FleetEntry } from "../../types";
+
+interface Props {
+  vehicle: FleetEntry;
+  title: string;
+  /** Link back to the listing card on its service page. */
+  backHref: string;
+  /** WhatsApp inquiry href. Omitted → no inquiry button. */
+  whatsappHref?: string;
+  backLabel?: string;
+  askLabel?: string;
+  bidLabel?: string;
+}
+
+const {
+  vehicle,
+  title,
+  backHref,
+  whatsappHref,
+  backLabel = "← Back to listings",
+  askLabel = "Ask about this car",
+  bidLabel = "Bid on Catawiki",
+} = Astro.props as Props;
+
+const d = vehicle.data;
+const present = (value: unknown): string | undefined => {
+  const text = String(value ?? "").trim();
+  return text || undefined;
+};
+const primaryImage = d.images?.[0] ?? d.image;
+---
+
+<article class="section car-detail">
+  <div class="content-wrapper">
+    <a class="car-detail-back" href={backHref}>
+      {backLabel}
+    </a>
+    <div class="car-detail-grid">
+      <div class="car-detail-media">
+        {
+          d.images && d.images.length > 1 ? (
+            <ImageCarousel
+              images={d.images}
+              alt={title}
+              id={`car-${vehicle.id}-carousel`}
+              group={`car-${vehicle.id}`}
+            />
+          ) : primaryImage ? (
+            <div class="car-listing-image-wrapper car-listing-image-wrapper--single">
+              <ZoomImage
+                src={primaryImage}
+                alt={title}
+                class="car-listing-image"
+                group={`car-${vehicle.id}`}
+                widths={[320, 480, 640]}
+                sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 400px"
+              />
+            </div>
+          ) : null
+        }
+      </div>
+      <div class="car-detail-info">
+        <h1 class="car-detail-title">{title}</h1>
+        {typeof d.price === "number" && (
+          <p class="car-detail-price">{d.price.toLocaleString("en-US")} €</p>
+        )}
+        {present(d.type) && <p class="car-detail-type">{d.type}</p>}
+        {d.description && <p class="car-detail-description">{d.description}</p>}
+        {(d.url || whatsappHref) && (
+          <div class="car-detail-actions">
+            {d.url && (
+              <a
+                class="primary-button"
+                href={d.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {bidLabel}
+              </a>
+            )}
+            {whatsappHref && (
+              <a
+                class={d.url ? "secondary-button" : "primary-button"}
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {askLabel}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .car-detail {
+    background-color: var(--colors--pure);
+    color: var(--colors--onyx);
+    padding-top: 160px;
+  }
+  .car-detail-back {
+    display: inline-block;
+    margin-bottom: 32px;
+    color: var(--colors--gold-on-light, var(--colors--gold));
+  }
+  .car-detail-media {
+    min-width: 0;
+  }
+  .car-detail-grid {
+    display: grid;
+    gap: 48px;
+    align-items: start;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  /* Mirror the card media frame exactly: multi-image listings use the same
+     ImageCarousel component; single-image listings get the same 4:3 frame. */
+  .car-listing-image-wrapper--single {
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .car-listing-image-wrapper--single > :global(.zoomable) {
+    height: 100%;
+  }
+  .car-listing-image-wrapper--single :global(.car-listing-image) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .car-detail-title {
+    margin-bottom: 12px;
+  }
+  .car-detail-price {
+    color: var(--colors--gold);
+    font-size: var(--body-text-sizes--large);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .car-detail-type {
+    text-transform: uppercase;
+    font-size: var(--body-text-sizes--small);
+    letter-spacing: 0.04em;
+  }
+  .car-detail-description {
+    margin-top: 24px;
+    white-space: pre-line;
+  }
+  .car-detail-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .car-detail-actions :global(.secondary-button) {
+    border-color: var(--colors--onyx);
+    color: var(--colors--onyx);
+  }
+  @media (max-width: 991.98px) {
+    .car-detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+</style>

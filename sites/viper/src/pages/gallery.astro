@@ -10,22 +10,29 @@ import {
   serviceSectionDefs,
 } from "@garage/shared/lib/gallery.ts";
 import STRINGS, { SITE_NAME } from "@garage/shared/config/strings";
+import { resolveSiteGlobals } from "@garage/shared/lib/assemble";
 import { resolveLabels } from "@garage/shared/config/labels";
 import { buildNav, buildFooterNav } from "../data/nav";
 
 // Full CMS site globals so Nav/Footer/JSON-LD carry VIPER identity.
 // Gallery-specific SEO overrides the CMS title/description for this page.
+// resolveSiteGlobals resolves {location1} / {site_name} tokens (this page does
+// not run assembleHome) so no raw placeholder reaches the HTML.
 const siteGlobals = (await getEntry("site", "content"))?.data;
 const homeContent = (await getEntry("home", "content"))?.data;
-const pageContent = {
-  ...(siteGlobals || {}),
-  seo: {
-    title: "VIPER Security — Gallery",
-    description: "Fleet, transfers and occasions across Marbella & Milano.",
-    theme_color: siteGlobals?.seo?.theme_color ?? "#000000",
-    image: siteGlobals?.seo?.image ?? "/images/og-viper.webp",
+const pageContent = resolveSiteGlobals(
+  {
+    ...(siteGlobals || {}),
+    seo: {
+      title: "VIPER Security — Gallery",
+      description:
+        "Fleet, transfers and occasions across {location1} and {location1_name}.",
+      theme_color: siteGlobals?.seo?.theme_color ?? "#000000",
+      image: siteGlobals?.seo?.image ?? "/images/og-viper.webp",
+    },
   },
-};
+  SITE_NAME,
+);
 
 // Sveltia writes label keys with underscores (nav_gallery); normalize to the
 // dot-path form buildNav and resolveLabels expect (same as index/[slug]).

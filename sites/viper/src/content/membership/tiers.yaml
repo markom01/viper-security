@@ -1,6 +1,6 @@
 tiers:
   - name: "SILVER VIP"
-    price: "€1,500"
+    price: 1500
     hours: 15
     is_featured: false
     benefits:
@@ -8,7 +8,7 @@ tiers:
       - "Priority booking"
       - "Preferred member rates"
   - name: "GOLD VIP"
-    price: "€3,500"
+    price: 3500
     hours: 40
     is_featured: true
     benefits:
@@ -17,7 +17,7 @@ tiers:
       - "10% discount on additional services"
       - "Complimentary airport transfers (2 per year)"
   - name: "PLATINUM VIP"
-    price: "€5,900"
+    price: 5900
     hours: 80
     is_featured: false
     benefits:

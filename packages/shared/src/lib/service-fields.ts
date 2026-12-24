@@ -1,4 +1,5 @@
 import { slugify } from "./slugify";
+import { bookingRegionList } from "./booking-regions";
 import type { SiteGlobalsData } from "../content/types";
 
 export type ServiceFieldType =
@@ -76,18 +77,18 @@ export function withServiceFields<T extends OfferingLike>(
 }
 
 /**
- * Unique booking service names across all booking_data regions
- * (spain + italy), in first-seen order. Used to key the hero
- * `services` prop on booking-driven sites (VIPER) so the shared
- * BookingForm can load service-specific fields per selected service.
+ * Unique booking service names across all booking_data regions,
+ * in first-seen order. Used to key the hero `services` prop on
+ * booking-driven sites (VIPER) so the shared BookingForm can load
+ * service-specific fields per selected service.
  */
 export function bookingServiceNames(
   booking_data?: SiteGlobalsData["booking_data"] | null,
 ): string[] {
   const names: string[] = [];
   const seen = new Set<string>();
-  for (const region of [booking_data?.spain, booking_data?.italy]) {
-    for (const s of region?.services ?? []) {
+  for (const { data: region } of bookingRegionList(booking_data)) {
+    for (const s of region.services ?? []) {
       if (s?.name && !seen.has(s.name)) {
         seen.add(s.name);
         names.push(s.name);

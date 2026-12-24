@@ -20,6 +20,7 @@
     },
     "about_text": { "type": "string" },
     "about_images": { "type": "array", "items": { "type": "string" } },
+    "form_email": { "type": "string" },
     "hero": {
       "type": ["object", "null"],
       "properties": {

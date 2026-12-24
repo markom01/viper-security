@@ -23,6 +23,8 @@ interface Props {
   vehicles?: FleetEntry[];
   /** Inquiry number for the per-card WhatsApp button. Omitted → no button. */
   whatsappPhone?: string;
+  /** Greeting prefix for the prefilled WhatsApp message. */
+  whatsappGreeting?: string;
   /** Anchor id; the WhatsApp message deep-links to it. */
   sectionId?: string;
   /** Section heading override (defaults to pageContent.fleet.heading). */
@@ -42,6 +44,7 @@ const {
   fleetFeatures,
   vehicles,
   whatsappPhone,
+  whatsappGreeting = "Hello",
   sectionId = "fleet",
   heading,
   subheadline,
@@ -64,7 +67,7 @@ const present = (x: unknown) => {
 // rule) and knows which one the WhatsApp message is about.
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const waMessage = (d: FleetVehicleData, anchor: string) =>
-  `Hello Dragan, I'm interested in ${vehicleTitle(d)}: ${pageUrl.href}#${anchor}`;
+  `${whatsappGreeting}, I'm interested in ${vehicleTitle(d)}: ${pageUrl.href}#${anchor}`;
 const ctaText = ctaLabel ?? (cta === "link" ? "Bid on Catawiki" : s.fleet.waButton);
 ---
 

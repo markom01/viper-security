@@ -12,7 +12,7 @@
 | Hero         | `Hero.astro`                          | Embedded booking form — client JS in `define:vars` `SCRIPT_DATA` populates selects from `booking_data`, WhatsApp submit |
 | Marquee      | `Marquee.astro`                       | Scrolling ticker                                                                                                        |
 | About        | `AboutSection.astro`                  | Static copy from `page-content`                                                                                         |
-| Services     | `Services.astro`                      | Marbella + Milano service grids (same `services` data rendered twice)                                                   |
+| Services     | `Services.astro`                      | Single service offerings grid (`offerings` prop)                                                                        |
 | Fleet        | `Fleet.astro`                         | `_3-column-collection` car cards, mixed string/number capacity fields, `fleetFeatures` sentence prop                    |
 | Stats        | `StatsSection.astro`                  | `page-content` stats items                                                                                              |
 | How It Works | `HowItWorks.astro`                    | Maps `steps` array from `how-it-works`                                                                                  |

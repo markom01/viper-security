@@ -10,11 +10,14 @@ import Font from "astro/components/Font.astro";
 import "../styles/global.css";
 import "lenis/dist/lenis.css";
 import { pwaInfo } from "virtual:pwa-info";
+import { bookingRegionList, regionCountry } from "../lib/booking-regions";
 
 interface Props {
   pageContent?: PageContent;
   brandName?: string;
   brandLogoSrc?: string;
+  /** Put a light background behind the footer brand logo. */
+  brandLogoLight?: boolean;
   subtitle?: string;
   navItems?: NavLink[];
   footerItems?: NavLink[];
@@ -33,6 +36,7 @@ const {
   pageContent,
   brandName,
   brandLogoSrc,
+  brandLogoLight,
   subtitle,
   navItems,
   footerItems,
@@ -83,12 +87,11 @@ const jd = {
   webSiteName: cmsJd?.webSiteName,
   webSiteUrl: cmsJd?.webSiteUrl,
   privacyPolicy: cmsJd?.privacy_policy,
+  phone: cmsJd?.phone,
   phoneItaly: cmsJd?.phoneItaly,
   phoneSpain: cmsJd?.phoneSpain,
   phoneSpainWhatsapp: cmsJd?.phoneSpainWhatsapp,
-  spainLocality: bd?.spain?.short_label,
-  italyLocality: bd?.italy?.short_label,
-  hasAddress: !!(bd?.spain?.short_label || bd?.italy?.short_label || false),
+  regions: bookingRegionList(bd),
 };
 // JSON.stringify alone does NOT escape `<`, so a CMS-authored `</script>`
 // would break out of the <script> element. `set:html` writes the value
@@ -97,11 +100,23 @@ const jd = {
 // `<script>` boundary while the strict CSP keeps script-src 'self'.
 const addressJson = (() => {
   const addrs: { "@type": string; addressLocality: string; addressCountry: string }[] = [];
-  if (jd.spainLocality) addrs.push({ "@type": "PostalAddress", addressLocality: jd.spainLocality, addressCountry: "ES" });
-  if (jd.italyLocality) addrs.push({ "@type": "PostalAddress", addressLocality: jd.italyLocality, addressCountry: "IT" });
+  for (const { key, data } of jd.regions) {
+    if (!data.short_label && !data.label) continue;
+    addrs.push({
+      "@type": "PostalAddress",
+      addressLocality: data.short_label || data.label || "",
+      addressCountry: regionCountry(key, data),
+    });
+  }
   return addrs.length ? addrs : undefined;
 })();
-const jdPhones = [jd.phoneSpain, jd.phoneItaly, jd.phoneSpainWhatsapp].filter(Boolean);
+const jdPhones = [...new Set([
+  jd.phone,
+  ...jd.regions.map((r) => r.data.phone),
+  jd.phoneSpain,
+  jd.phoneItaly,
+  jd.phoneSpainWhatsapp,
+].filter((p): p is string => !!p))];
 const jsonLdOrg = cmsJd?.org_name
   ? jsonEscape(
       JSON.stringify({
@@ -222,9 +237,11 @@ const jsonLdWebSite = jd.webSiteName || jd.webSiteUrl
     <Footer
       brandName={brandName ?? jd.orgName}
       brandLogoSrc={brandLogoSrc}
+      brandLogoLight={brandLogoLight}
       pageContent={pageContent}
       footerItems={footerItems}
       social={social}
+      phone={jd.phone}
       phoneItaly={jd.phoneItaly}
       phoneSpain={jd.phoneSpain}
       phoneSpainWhatsapp={jd.phoneSpainWhatsapp}

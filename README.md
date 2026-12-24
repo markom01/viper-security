@@ -1,6 +1,6 @@
 # VIPER Security
 
-> Luxury private chauffeur service — executive transport, airport transfers, and VIP travel in Marbella and Milano.
+> Luxury private chauffeur service — executive transport, airport transfers, and VIP travel in Lugano, Switzerland.
 
 [![Astro](https://img.shields.io/badge/Astro-7.x-BC52EE?logo=astro)](https://astro.build)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev)
@@ -10,7 +10,7 @@
 
 ## Why This Exists
 
-VIPER Security is a single-page marketing website for a luxury chauffeur business operating in two premium European regions: Costa del Sol (Marbella) and Northern Italy (Milano). The site presents services, fleet, pricing, membership tiers, and a contact form — all with a Lamborghini-inspired nocturnal luxury aesthetic.
+VIPER Security is a single-page marketing website for a luxury chauffeur business operating in Lugano, Switzerland. The site presents services, fleet, pricing, membership tiers, and a contact form — all with a Lamborghini-inspired nocturnal luxury aesthetic.
 
 ## Quick Start
 
@@ -60,7 +60,7 @@ Push to `main` — Netlify auto-builds and deploys. No manual deploy steps.
 │   │   │   ├── Hero.astro     # Hero section + embedded booking form
 │   │   │   ├── Marquee.astro  # Scrolling marquee ticker
 │   │   │   ├── AboutSection.astro
-│   │   │   ├── Services.astro # Marbella + Milano service grids
+│   │   │   ├── Services.astro # Service offerings grid
 │   │   │   ├── Fleet.astro    # Vehicle showcase with scroll-reveal
 │   │   │   ├── StatsSection.astro
 │   │   │   ├── HowItWorks.astro
@@ -107,13 +107,13 @@ _Only 2 documented environment variables currently exist._
 
 ### Content Collections
 
-| Collection       | File(s)                            | Purpose                                |
-| ---------------- | ---------------------------------- | -------------------------------------- |
-| `hero`           | `src/content/hero/hero.md`         | Hero banner copy                       |
-| `services`       | `src/content/services/services.md` | Both Marbella + Milano service details |
-| `fleet`          | `src/content/fleet/*.md`           | Vehicle fleet entries                  |
-| `pricing`        | `src/content/pricing/hourly.md`    | Hourly chauffeur rates                 |
-| `membership`     | `src/content/membership/tiers.md`  | VIP membership tiers                   |
+| Collection   | File(s)                            | Purpose                  |
+| ------------ | ---------------------------------- | ------------------------ |
+| `hero`       | `src/content/hero/hero.md`         | Hero banner copy         |
+| `services`   | `src/content/services/services.md` | Service offering details |
+| `fleet`      | `src/content/fleet/*.md`           | Vehicle fleet entries    |
+| `pricing`    | `src/content/pricing/hourly.md`    | Hourly chauffeur rates   |
+| `membership` | `src/content/membership/tiers.md`  | VIP membership tiers     |
 
 ## Architecture Decisions
 

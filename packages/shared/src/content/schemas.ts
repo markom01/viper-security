@@ -9,6 +9,17 @@ const imagePath = z.string().optional();
 const nullToUndefined = <T extends z.ZodTypeAny>(schema: T) =>
   z.preprocess((v) => (v == null ? undefined : v), schema.optional());
 
+// CMS price fields are number widgets (plain EUR amounts). Coerce numbers to
+// strings so existing render/parse code receives the same shape as legacy YAML.
+const priceString = z.preprocess(
+  (v) => (v == null || v === "" ? undefined : String(v)),
+  z.string(),
+);
+const optionalPriceString = z.preprocess(
+  (v) => (v == null || v === "" ? undefined : String(v)),
+  z.string().optional(),
+);
+
 export const heroSchema = ({ image: _image }: SchemaContext) =>
   z.object({
     brand_name: z.string().optional(),
@@ -178,6 +189,9 @@ export const serviceDetailSchema = z.object({
   // the fallback). Steps come from serviceDetailSchema.steps.
   howitworks: nullToUndefined(z.object({ heading: z.string().optional() })),
   form_fields: z.array(serviceFieldSchema).optional(),
+  // Optional mail target for the hero form. When set, submit opens a mail
+  // draft (subject + body) instead of WhatsApp.
+  form_email: z.string().optional(),
   bottomcta: nullToUndefined(
     z.object({
       heading: z.string().optional(),
@@ -281,6 +295,24 @@ export const homePageBlocksSchema = {
   ),
 };
 
+export const bookingRegionSchema = z.object({
+  label: z.string().optional(),
+  short_label: z.string().optional(),
+  region: z.string().optional(),
+  /** ISO 3166-1 alpha-2; JSON-LD falls back per slot when omitted. */
+  country: z.string().optional(),
+  /** Contact number for this region; BookingForm falls back to page props. */
+  phone: z.string().optional(),
+  services: z.array(
+    z.object({
+      name: z.string(),
+      routes: z.array(
+        z.object({ route: z.string(), price: optionalPriceString }),
+      ),
+    }),
+  ),
+});
+
 export const siteGlobalsSchema = z.object({
   jsonld: nullToUndefined(
     z.object({
@@ -288,6 +320,7 @@ export const siteGlobalsSchema = z.object({
       org_url: z.string().optional(),
       org_logo: z.string().optional(),
       org_description: z.string().optional(),
+      phone: z.string().optional(),
       phoneSpain: z.string().optional(),
       phoneItaly: z.string().optional(),
       phoneSpainWhatsapp: z.string().optional(),
@@ -298,32 +331,11 @@ export const siteGlobalsSchema = z.object({
   ),
   booking_data: nullToUndefined(
     z.object({
-      spain: z.object({
-        label: z.string().optional(),
-        short_label: z.string().optional(),
-        region: z.string().optional(),
-        services: z.array(
-          z.object({
-            name: z.string(),
-            routes: z.array(
-              z.object({ route: z.string(), price: z.string().optional() }),
-            ),
-          }),
-        ),
-      }),
-      italy: z.object({
-        label: z.string().optional(),
-        short_label: z.string().optional(),
-        region: z.string().optional(),
-        services: z.array(
-          z.object({
-            name: z.string(),
-            routes: z.array(
-              z.object({ route: z.string(), price: z.string().optional() }),
-            ),
-          }),
-        ),
-      }),
+      // Region slots are all optional: a site fills only the regions it
+      // actually serves (VIPER ships Lugano alone, DBC fills spain + italy).
+      spain: bookingRegionSchema.optional(),
+      italy: bookingRegionSchema.optional(),
+      switzerland: bookingRegionSchema.optional(),
       // Per-service dynamic booking-form fields for the home hero form, keyed
       // by the service `name` used in the region service lists above.
       service_fields: z
@@ -374,6 +386,11 @@ export const siteGlobalsSchema = z.object({
    *  (`addressLinesFromMapEmbedUrl`) — only the company name and VAT live here. */
   footer_company_name: z.string().optional(),
   footer_vat_number: z.string().optional(),
+  /** Landline rendered as a plain `tel:` link (unlike `jsonld.phone`, which
+   *  becomes a `wa.me` link and therefore needs a mobile number). */
+  footer_phone: z.string().optional(),
+  /** Contact address rendered as a `mailto:` link in the footer. */
+  footer_email: z.string().optional(),
   /** Legacy CMS-editable company/address block rendered under the footer logo.
    *  Used only when neither structured field is set; empty/omitted → block hidden. */
   footer_company_info: z.string().optional(),
@@ -404,9 +421,9 @@ export const galleryItemSchema = z.object({
 
 export const pricingSchema = z.object({
   type: z.string().optional(),
-  rates: z.array(z.object({ name: z.string(), price: z.string() })).optional(),
+  rates: z.array(z.object({ name: z.string(), price: priceString })).optional(),
   routes: z
-    .array(z.object({ route: z.string(), price: z.string() }))
+    .array(z.object({ route: z.string(), price: priceString }))
     .optional(),
 });
 
@@ -414,7 +431,7 @@ export const membershipSchema = z.object({
   tiers: z.array(
     z.object({
       name: z.string(),
-      price: z.string(),
+      price: priceString,
       hours: z.number().optional(),
       is_featured: z.boolean().optional(),
       benefits: z.array(z.string()),

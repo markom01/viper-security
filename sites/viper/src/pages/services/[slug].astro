@@ -13,7 +13,7 @@ import { buildNav, buildFooterNav } from "../../data/nav";
 // siteGlobals.booking_data.service_fields. Only the two non-chauffeur services
 // get standalone detail pages.
 export async function getStaticPaths() {
-  const pageSlugs = new Set(["armored-vehicles", "luxury-cars-sale"]);
+  const pageSlugs = new Set(["armored-vehicles", "luxury-cars-sale", "isi-security"]);
   const serviceEntries = await getCollection("service");
   return serviceEntries
     .filter((entry) => pageSlugs.has(entry.data.slug ?? slugify(entry.data.title)))
@@ -66,18 +66,29 @@ const navItems = buildNav(labels);
 const footerItems = buildFooterNav(labels);
 
 const pageContent = { ...a.pageContent, labels };
-const brandName = homeContent.hero?.brand_name ?? SITE_NAME;
+const isIsi = slug === "isi-security";
+const brandName = isIsi ? "ISI Security" : (homeContent.hero?.brand_name ?? SITE_NAME);
+// Use the CMS WhatsApp number when populated, otherwise the configured office
+// number, so sale cards keep their inquiry CTA.
+const whatsappPhone =
+  siteGlobals.jsonld?.phone || siteGlobals.jsonld?.phoneSpain || siteGlobals.footer_phone;
+const brandLogoSrc = isIsi ? "/images/cms/isi-logo.png" : undefined;
+// The hero form's WhatsApp greeting opens with jsonld.org_name ("Hi <name>!").
+// ISI has its own brand, so sections on its page get the ISI name; the layout's
+// JSON-LD keeps the site organization.
+const servicePageContent = isIsi
+  ? { ...pageContent, jsonld: { ...(pageContent.jsonld ?? {}), org_name: brandName } }
+  : pageContent;
 ---
 
-<BaseLayout pageContent={pageContent} brandName={brandName} ogLocale="en_US" preloadImage={a.hero.image} navItems={navItems} footerItems={footerItems}>
+<BaseLayout pageContent={pageContent} brandName={brandName} brandLogoSrc={brandLogoSrc} brandLogoLight={isIsi} ogLocale="en_US" preloadImage={a.hero.image} navItems={navItems} footerItems={footerItems}>
   <ServicePage
     offering={a.offering}
-    pageContent={pageContent}
+    pageContent={servicePageContent}
     region="VIPER"
     hero={{
       subtitle: a.hero.subtitle, cta_text: a.hero.cta_text,
       tagline: offering.hero?.tagline ?? offering.title, image: a.hero.image,
-      phoneItaly: homeContent.hero?.phone_italy, phoneSpain: homeContent.hero?.phone_spain,
       fleetHref: "#services", presetService: offering.title,
     }}
     howItWorksSteps={a.howItWorksSteps}
@@ -85,7 +96,8 @@ const brandName = homeContent.hero?.brand_name ?? SITE_NAME;
     fleetFeaturesText={a.fleetFeaturesText}
     hasFleet={hasFleet}
     selling={sellingEntries.length > 0}
-    whatsappPhone={siteGlobals.jsonld?.phoneSpain}
+    whatsappPhone={whatsappPhone}
+    detailBase="/cars"
     showPricing={false}
     showMembership={false}
     ctaAnchorId="first-experience"

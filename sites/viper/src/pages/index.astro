@@ -38,7 +38,7 @@ const navItems = buildNav(labels);
 const footerItems = buildFooterNav(labels);
 
 const hero = a.hero;
-const howItWorks = { steps: siteGlobals.howItWorksSteps };
+const howItWorks = { steps: a.pageContent.howitworks?.steps };
 // Service-specific hero fields (shared BookingForm dynamic path, same as DBC):
 // key the services prop on booking service names; the field definitions live in
 // siteGlobals.booking_data.service_fields (not the service collection).
@@ -59,16 +59,13 @@ const pageContent = a.pageContent;
     cta_text={hero.cta_text}
     tagline={hero.tagline}
     hero_image={hero.hero_image}
-    phoneItaly={hero.phone_italy}
-    phoneSpain={hero.phone_spain}
     pageContent={pageContent}
     services={services}
   />
   <Marquee pageContent={pageContent} />
   <AboutSection pageContent={pageContent} />
   <Services
-    marbella={universalServices.services}
-    milano={universalServices.services}
+    offerings={universalServices.services}
     pageContent={pageContent}
   />
   <Fleet

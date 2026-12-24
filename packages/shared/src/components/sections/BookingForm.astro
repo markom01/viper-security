@@ -4,6 +4,8 @@ import { jsonEscape } from "../../config/json-escape";
 import type { PageContent } from "../../types";
 import STRINGS from "../../config/strings";
 import { resolveLabels } from "../../config/labels";
+import { bookingRegionList, type BookingDataLike } from "../../lib/booking-regions";
+import { formatEuro } from "../../lib/price";
 
       interface FieldDef { label: string; placeholder?: string; name: string; type?: string; options?: string[]; side?: string; cars_only?: boolean }
 interface Props {
@@ -13,11 +15,15 @@ interface Props {
   services?: { title: string; slug?: string; form_fields?: FieldDef[] }[];
   presetService?: string;
   form_fields?: FieldDef[];
+  /** Mail target; set → submit opens a mail draft instead of WhatsApp. */
+  contactEmail?: string;
 }
-const { pageContent, phoneItaly, phoneSpain, services, presetService = "", form_fields = [] } = Astro.props as Props;
+const { pageContent, phoneItaly, phoneSpain, services, presetService = "", form_fields = [], contactEmail } = Astro.props as Props;
 const s = resolveLabels(pageContent, STRINGS);
-const bd = (pageContent as unknown as { booking_data?: { spain?: { label: string; services: { name: string; routes: unknown[] }[] }; italy?: { label: string; services: { name: string; routes: unknown[] }[] } } })?.booking_data;
-const hasBooking = !!(bd && (bd.spain?.services?.length || bd.italy?.services?.length));
+const bd = (pageContent as unknown as { booking_data?: BookingDataLike })?.booking_data;
+const regions = bookingRegionList(bd);
+const regionKeys = regions.map((r) => r.key);
+const hasBooking = regions.some((r) => r.data.services?.length);
 const isGarageHome = !hasBooking && !presetService && Array.isArray(services) && services.length > 0;
 
 // Cascade visibility: a service-detail page whose service is not part of the
@@ -26,7 +32,8 @@ const isGarageHome = !hasBooking && !presetService && Array.isArray(services) &&
 // cascade's Location → Service → Destination list only carries chauffeur
 // services, so it must not appear on pages selling a different service.
 const bookingNames = new Set(
-  [...(bd?.spain?.services ?? []), ...(bd?.italy?.services ?? [])]
+  regions
+    .flatMap((r) => r.data.services ?? [])
     .map((x) => x?.name)
     .filter((n): n is string => !!n),
 );
@@ -45,8 +52,23 @@ if (Array.isArray(services)) {
 const hasDynamicFields = Object.keys(svcFieldsMap).length > 0;
 
 const SCRIPT_DATA = {
-  spain: bd?.spain || { label: "", services: [] },
-  italy: bd?.italy || { label: "", services: [] },
+  regions: Object.fromEntries(
+    regions.map(({ key, data }) => [
+      key,
+      {
+        label: data.label || data.short_label || "",
+        phone: data.phone || "",
+        services: (data.services || []).map((svc) => ({
+          ...svc,
+          routes: (svc.routes || []).map((r) => ({
+            ...r,
+            price: formatEuro(r.price),
+          })),
+        })),
+      },
+    ]),
+  ),
+  RK: regionKeys,
   SS: s.form.selectService,
   SR: s.form.selectRoute,
   CL: s.form.chooseLocationFirst,
@@ -54,7 +76,9 @@ const SCRIPT_DATA = {
   SP: s.form.pricePlaceholder,
   PI: phoneItaly || "",
   PS: phoneSpain || "",
+  JP: (pageContent as unknown as { jsonld?: { phone?: string } })?.jsonld?.phone || "",
   PSV: presetService || "",
+  CE: contactEmail || "",
   SN: (pageContent as unknown as { jsonld?: { org_name?: string } })?.jsonld?.org_name,
   HB: showCascade,
   SERVICES: Array.isArray(services) ? (services as { title: string }[]).map((x) => x?.title).filter(Boolean) : [],
@@ -91,8 +115,11 @@ const staticRight = isGarageHome ? [] : form_fields.filter((f) => f.side === "ri
               <label class="booking-form-label" for="form-location">{s.form.location}</label>
               <select class="booking-form-field" name="Location" id="form-location" required aria-label="Location">
                 <option value="" disabled selected hidden>{s.form.selectLocation}</option>
-                <option value="spain">{bd?.spain?.label}</option>
-                <option value="italy">{bd?.italy?.label}</option>
+                {
+                  regions.map(({ key, data }) => (
+                    <option value={key}>{data.label || data.short_label}</option>
+                  ))
+                }
               </select>
             </div>
           )
@@ -166,6 +193,7 @@ const staticRight = isGarageHome ? [] : form_fields.filter((f) => f.side === "ri
     </form>
     <div class="booking-form-success" role="status"><div>{s.form.success}</div></div>
     <div class="form-error-message" role="alert"><div>{s.form.error}</div></div>
+    <div id="mail-fallback" class="booking-form-mail-fallback" role="status" hidden></div>
   </div>
 </div>
 <style>
@@ -197,6 +225,8 @@ const staticRight = isGarageHome ? [] : form_fields.filter((f) => f.side === "ri
   .booking-form-wrapper--hero { opacity: 1; overflow: visible; position: relative; }
   .honeypot-hidden { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
   .booking-form-success, .form-error-message { display: none; }
+  .booking-form-mail-fallback { margin-top: 1rem; font-family: var(--font-families--body-font); color: var(--colors--ivory); }
+  .booking-form-mail-fallback a { color: var(--colors--gold); text-decoration: underline; }
   .booking-form-label-field { min-width: 0; }
   .booking-form-field { width: 100%; }
   :is(.left-side-fields, .right-side-fields) { margin: 0; }
@@ -245,12 +275,13 @@ const staticRight = isGarageHome ? [] : form_fields.filter((f) => f.side === "ri
   const raw = document.getElementById("hero-data");
   if (raw) {
     (() => {
-      interface Region { label?: string; services: { name: string; routes: (string | { route: string; price?: string })[] }[] }
+      interface Region { label?: string; phone?: string; services: { name: string; routes: (string | { route: string; price?: string })[] }[] }
 interface FieldDef { label: string; placeholder?: string; name: string; type?: string; options?: string[]; side?: string; other_vehicles?: boolean }
       interface HeroData {
-        spain: Region; italy: Region;
+        regions: Record<string, Region>; RK: string[];
         SS: string; SR: string; CL: string; CS: string; SP: string;
-        PI: string; PS: string; PSV: string; SN: string; HB: boolean;
+        PI: string; PS: string; JP: string; PSV: string; SN: string; HB: boolean;
+        CE: string;
         SERVICES: string[]; SVC_FIELDS: Record<string, FieldDef[]>; IS_GARAGE_HOME: boolean;
       }
       let d: HeroData;
@@ -260,8 +291,9 @@ interface FieldDef { label: string; placeholder?: string; name: string; type?: s
         if (fe) fe.style.display = "block";
         return;
       }
-      const R: Record<string, Region> = { spain: d.spain, italy: d.italy };
-      const { SS, SR, CL, CS, SP, PI, PS, PSV } = d;
+      const R: Record<string, Region> = d.regions || {};
+      const RK = d.RK || Object.keys(R);
+      const { SS, SR, CL, CS, SP, PI, PS, JP, PSV } = d;
       const HB = !!d.HB;
       const L = document.getElementById("form-location") as HTMLSelectElement | null;
       const S = document.getElementById("form-service") as HTMLSelectElement | null;
@@ -389,6 +421,13 @@ interface FieldDef { label: string; placeholder?: string; name: string; type?: s
       D?.addEventListener("change", updateBtn);
       pickUpDate?.addEventListener("change", updateBtn);
       msgIn?.addEventListener("input", updateBtn);
+      // Single-region site: nothing to pick, so preselect the only region and
+      // populate Service/Destination. Runs before the dynamic-fields init below
+      // so the preselected service still renders its fields.
+      if (HB && L && RK.length === 1) {
+        L.value = RK[0];
+        uS();
+      }
       updateBtn();
 
       // ----- Garage dynamic service-fields -----
@@ -845,7 +884,7 @@ interface FieldDef { label: string; placeholder?: string; name: string; type?: s
           const lt = L.options[L.selectedIndex].text;
           const st = S.options[S.selectedIndex].text;
           const dst = D.options[D.selectedIndex].value;
-          pn = L.value === "italy" ? PI : PS;
+          pn = R[L.value]?.phone || (L.value === "italy" ? PI : PS) || JP;
           msg = "Hi " + d.SN + "! I would like to book a ride.\n\n*Name:* " + n + "\n*Phone:* " + p + "\n*Location:* " + lt + "\n*Service:* " + st + "\n*Date:* " + dt + "\n*Destination:* " + dst;
           document.querySelectorAll<HTMLInputElement>("[data-custom-field]").forEach((el) => {
             let v = el.value.trim();
@@ -859,7 +898,7 @@ interface FieldDef { label: string; placeholder?: string; name: string; type?: s
             }
           });
         } else {
-          pn = PS || PI;
+          pn = PS || PI || R[RK[0]]?.phone || JP;
           msg = "Hi " + d.SN + "! I would like to get a quote.\n\n*Name:* " + n + "\n*Phone:* " + p + "\n*Date:* " + dt + "\n*Service:* " + (S && S.value ? S.options[S.selectedIndex].text : PSV);
           document.querySelectorAll<HTMLInputElement>("[data-custom-field]").forEach((el) => {
             let v = el.value.trim();
@@ -873,6 +912,27 @@ interface FieldDef { label: string; placeholder?: string; name: string; type?: s
             }
           });
           if (msgIn && msgIn.value.trim()) msg += "\n*Message:* " + msgIn.value.trim();
+        }
+        if (d.CE) {
+          // Mail target (ISI Security): open a draft with subject + body. The
+          // browser may have no mail handler, so also show a visible fallback.
+          const subject = (PSV || d.SN) + " inquiry";
+          const mailto = "mailto:" + d.CE + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+          const fb = document.getElementById("mail-fallback");
+          if (fb) {
+            fb.replaceChildren();
+            const p = document.createElement("p");
+            p.appendChild(document.createTextNode("If your mail app did not open, write to "));
+            const a = document.createElement("a");
+            a.href = mailto;
+            a.textContent = d.CE;
+            p.appendChild(a);
+            p.appendChild(document.createTextNode("."));
+            fb.appendChild(p);
+            fb.hidden = false;
+          }
+          window.location.href = mailto;
+          return;
         }
         cn = pn.replace(/[\s+]/g, "");
         const digits = cn.replace(/\D/g, "");

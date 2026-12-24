@@ -167,7 +167,7 @@ const items = navItems ?? [
 <style>
   .brand-text {
     font-family: var(--font-families--accent-font);
-    font-size: 1.5rem;
+    font-size: clamp(0.9rem, 1.45vw, 1.25rem);
     letter-spacing: 0.08em;
     color: var(--colors--gold);
     white-space: nowrap;
@@ -202,6 +202,9 @@ const items = navItems ?? [
   }
   /* Mobile: dropdown items shown inline (full-screen menu), no hover panel (overlap .98 closes the fractional dead zone) */
   @media (max-width: 991.98px) {
+    .brand-text {
+      font-size: clamp(0.8rem, 4vw, 0.9rem);
+    }
     .nav-menu-wrapper {
       visibility: hidden;
       opacity: 0;

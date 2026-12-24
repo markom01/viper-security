@@ -6,13 +6,11 @@ import STRINGS from "../../config/strings";
 import { resolveLabels } from "../../config/labels";
 interface Props {
   pageContent?: PageContent;
-  marbella?: ServiceOffering[];
-  milano?: ServiceOffering[];
+  offerings?: ServiceOffering[];
 }
-const { pageContent, marbella, milano } = Astro.props as Props;
+const { pageContent, offerings } = Astro.props as Props;
 const s = resolveLabels(pageContent, STRINGS);
-// Services are universal — both props carry the same data, pick whichever exists
-const services = marbella || milano || [];
+const services = offerings || [];
 ---
 
 <section id="services" class="section services-section">

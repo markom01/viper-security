@@ -90,6 +90,8 @@ export interface ServiceDetailData {
   cta?: { heading?: string; text?: string; image?: string };
   howitworks?: { heading?: string };
   form_fields?: ServiceFieldData[];
+  /** Mail target for the hero form; set → submit opens a mail draft instead of WhatsApp. */
+  form_email?: string;
   bottomcta?: { heading?: string; values?: { title: string; text: string }[] };
   fleet_section?: { heading?: string; subheadline?: string };
   /** Heading/subheadline for the Catawiki On Auction section (auction page). */
@@ -109,12 +111,25 @@ export interface ServiceDetailData {
   }[];
 }
 
+export interface BookingRegionData {
+  label?: string;
+  short_label?: string;
+  region?: string;
+  country?: string;
+  phone?: string;
+  services?: {
+    name: string;
+    routes: { route: string; price?: string }[];
+  }[];
+}
+
 export interface SiteGlobalsData {
   jsonld?: {
     org_name?: string;
     org_url?: string;
     org_logo?: string;
     org_description?: string;
+    phone?: string;
     phoneSpain?: string;
     phoneItaly?: string;
     phoneSpainWhatsapp?: string;
@@ -123,24 +138,9 @@ export interface SiteGlobalsData {
     privacy_policy?: string;
   };
   booking_data?: {
-    spain?: {
-      label?: string;
-      short_label?: string;
-      region?: string;
-      services?: {
-        name: string;
-        routes: { route: string; price?: string }[];
-      }[];
-    };
-    italy?: {
-      label?: string;
-      short_label?: string;
-      region?: string;
-      services?: {
-        name: string;
-        routes: { route: string; price?: string }[];
-      }[];
-    };
+    spain?: BookingRegionData;
+    italy?: BookingRegionData;
+    switzerland?: BookingRegionData;
     /** Per-service booking-form fields, matched by the service `name` above. */
     service_fields?: { name: string; form_fields?: ServiceFieldData[] }[];
   };
@@ -175,6 +175,10 @@ export interface SiteGlobalsData {
   /** Structured footer identity; address lines derive from `map_embed_url`. */
   footer_company_name?: string;
   footer_vat_number?: string;
+  /** Landline rendered as a `tel:` link (jsonld phones render as `wa.me`). */
+  footer_phone?: string;
+  /** Contact address rendered as a `mailto:` link in the footer. */
+  footer_email?: string;
   /** Legacy company/address block under the footer logo. Absent/empty → hidden. */
   footer_company_info?: string;
   fleetHeading?: string;

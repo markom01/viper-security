@@ -64,9 +64,9 @@ const homeCarousel = [
     pageContent={pageContent}
     images={home.about?.images?.length ? home.about.images : homeCarousel}
   />
-  <Services pageContent={pageContent} marbella={services} milano={services} />
+  <Services pageContent={pageContent} offerings={services} />
   <StatsSection pageContent={pageContent} />
-  <HowItWorks steps={pageContent.howitworks?.steps ?? siteGlobals.howItWorksSteps} pageContent={pageContent} />
+  <HowItWorks steps={pageContent.howitworks?.steps ?? []} pageContent={pageContent} />
   <CtaBanner pageContent={pageContent} id="start-a-build" />
   <BottomCta pageContent={pageContent} fleetHref="#about" id="your-dream-car" />
 </SiteLayout>

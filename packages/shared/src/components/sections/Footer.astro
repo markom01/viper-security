@@ -6,7 +6,11 @@ interface Props {
   footerItems?: NavLink[];
   brandName?: string;
   brandLogoSrc?: string;
+  /** Put a light background behind the brand logo (dark/transparent logos). */
+  brandLogoLight?: boolean;
   tagline?: string;
+  /** Primary display number (single-location sites). */
+  phone?: string;
   phoneItaly?: string;
   phoneSpain?: string;
   /** Third display number (e.g. the WhatsApp line that receives form enquiries). */
@@ -17,12 +21,16 @@ interface Props {
   footerCompanyName?: string;
   /** Structured footer identity: VAT number (rendered as "VAT number : <value>"). */
   footerVatNumber?: string;
+  /** Landline rendered as a plain `tel:` link (JSON-LD phones become `wa.me`). */
+  footerPhone?: string;
+  /** Contact address rendered as a `mailto:` link. */
+  footerEmail?: string;
   /** Legacy company/address block under the logo. Used only when neither
    *  structured field is set. Falls back to pageContent.footer_company_info. */
   footerCompanyInfo?: string;
 }
 
-const { pageContent, footerItems, brandName, brandLogoSrc, tagline, phoneItaly, phoneSpain, phoneSpainWhatsapp, social, footerCompanyName: footerCompanyNameProp, footerVatNumber: footerVatNumberProp, footerCompanyInfo: footerCompanyInfoProp } = Astro.props as Props;
+const { pageContent, footerItems, brandName, brandLogoSrc, brandLogoLight, tagline, phone, phoneItaly, phoneSpain, phoneSpainWhatsapp, social, footerCompanyName: footerCompanyNameProp, footerVatNumber: footerVatNumberProp, footerPhone: footerPhoneProp, footerEmail: footerEmailProp, footerCompanyInfo: footerCompanyInfoProp } = Astro.props as Props;
 import STRINGS from "../../config/strings";
 import { resolveLabels } from "../../config/labels";
 import { addressLinesFromMapEmbedUrl } from "../../lib/map-address";
@@ -51,6 +59,8 @@ const phoneSep = s.footer.phoneSeparator;
 // hidden when the site provides neither (e.g. VIPER until it has data).
 const footerCompanyName = (footerCompanyNameProp ?? pageContent?.footer_company_name ?? "").trim();
 const footerVatNumber = (footerVatNumberProp ?? pageContent?.footer_vat_number ?? "").trim();
+const footerPhone = (footerPhoneProp ?? pageContent?.footer_phone ?? "").trim();
+const footerEmail = (footerEmailProp ?? pageContent?.footer_email ?? "").trim();
 const legacyFooterCompanyInfo = (footerCompanyInfoProp ?? pageContent?.footer_company_info ?? "").trim();
 const derivedAddressLines = addressLinesFromMapEmbedUrl(pageContent?.map_embed_url);
 const structuredFooterBlock = (footerCompanyName || footerVatNumber)
@@ -73,7 +83,7 @@ const isAllowedMapUrl = (u?: string) => {
         <div class="footer-text-wrapper">
           <a href="/" class="logo-link" aria-label={brandName ? `${brandName} home` : "Home"}>
             {brandLogoSrc ? (
-              <img class="brand-logo" src={brandLogoSrc} alt={brandName ? `${brandName} logo` : "Site logo"} width="48" height="48" loading="lazy" decoding="async" />
+              <img class={`brand-logo${brandLogoLight ? " brand-logo-light" : ""}`} src={brandLogoSrc} alt={brandName ? `${brandName} logo` : "Site logo"} width="48" height="48" loading="lazy" decoding="async" />
             ) : (
               <span class="brand-text">{brandName}</span>
             )}
@@ -81,9 +91,20 @@ const isAllowedMapUrl = (u?: string) => {
           {footerCompanyInfo ? (
             <p class="footer-company-info">{footerCompanyInfo}</p>
           ) : null}
+          {(footerPhone || footerEmail) ? (
+            <p class="footer-company-info footer-company-contact">
+              {footerPhone ? (
+                <a href={`tel:${cleanPhone(footerPhone)}`} class="phone-wa-link">{footerPhone}</a>
+              ) : null}
+              {footerPhone && footerEmail ? <span aria-hidden="true"> · </span> : null}
+              {footerEmail ? (
+                <a href={`mailto:${footerEmail}`} class="phone-wa-link">{footerEmail}</a>
+              ) : null}
+            </p>
+          ) : null}
           <p class="pure-text">
             {
-              [phoneItaly, phoneSpain, phoneSpainWhatsapp].filter(Boolean).map((phone, i) => (
+              [...new Set([phone, phoneItaly, phoneSpain, phoneSpainWhatsapp].filter((p): p is string => !!p))].map((phone, i) => (
                 <>
                   {i > 0 ? phoneSep : null}
                   <a
@@ -167,7 +188,7 @@ const isAllowedMapUrl = (u?: string) => {
   }
   .brand-text {
     font-family: var(--font-families--accent-font);
-    font-size: 1.5rem;
+    font-size: clamp(0.9rem, 1.45vw, 1.25rem);
     letter-spacing: 0.08em;
     color: var(--colors--gold-bright);
     white-space: nowrap;
@@ -183,6 +204,11 @@ const isAllowedMapUrl = (u?: string) => {
     max-width: 150px;
     object-fit: contain;
   }
+  .brand-logo-light {
+    background: #fff;
+    padding: 6px;
+    border-radius: 4px;
+  }
   .footer-motto {
     font-size: 1rem;
     letter-spacing: 0.08em;
@@ -196,6 +222,9 @@ const isAllowedMapUrl = (u?: string) => {
     color: var(--colors--pure);
     margin: 0;
     white-space: pre-line;
+  }
+  .footer-company-contact {
+    margin-top: 4px;
   }
   .phone-wa-link {
     color: inherit;

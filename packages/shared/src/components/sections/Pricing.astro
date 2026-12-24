@@ -13,6 +13,8 @@ import type {
 } from "../../types";
 import STRINGS from "../../config/strings";
 import { resolveLabels } from "../../config/labels";
+import { bookingRegionList } from "../../lib/booking-regions";
+import { formatEuro } from "../../lib/price";
 const s = resolveLabels(pageContent, STRINGS);
 const bd = pageContent?.booking_data;
 
@@ -36,39 +38,41 @@ function buildRegionCard(
       });
     }
   });
-  // Add hourly rates as a section
-  if (hourly?.rates?.length) {
-    sections.push({
-      title: s.pricing.hourlyHeading,
-      routes: hourly.rates.map((r: PricingRate) => ({
-        label: r.name,
-        price: r.price,
-      })),
-    });
-  }
   if (sections.length) {
     return { name: regionLabel, shortLabel: regionShortLabel, sections };
   }
   return null;
 }
 
-const spainLabel = bd?.spain?.short_label ?? "";
-const italyLabel = bd?.italy?.short_label ?? "";
+const routeCards: PricingCard[] = bookingRegionList(bd)
+  .map(({ data }) =>
+    buildRegionCard(
+      data.services,
+      data.short_label || data.label || "",
+      data.short_label || data.label || "",
+    ),
+  )
+  .filter((c): c is PricingCard => c != null);
 
-const marbellaCard = buildRegionCard(
-  bd?.spain?.services,
-  spainLabel || "Spain",
-  spainLabel,
-);
-const milanoCard = buildRegionCard(
-  bd?.italy?.services,
-  italyLabel || "Italy",
-  italyLabel,
-);
+const hourlyCard: PricingCard | null = hourly?.rates?.length
+  ? {
+      name: s.pricing.hourlyHeading,
+      shortLabel: s.pricing.hourlyHeading,
+      sections: [
+        {
+          title: "",
+          routes: hourly.rates.map((r: PricingRate) => ({
+            label: r.name,
+            price: r.price,
+          })),
+        },
+      ],
+    }
+  : null;
 
-const allCards: PricingCard[] = [marbellaCard, milanoCard].filter(
-  (c): c is PricingCard => c != null,
-);
+const allCards: PricingCard[] = hourlyCard
+  ? [...routeCards, hourlyCard]
+  : routeCards;
 ---
 
 <section id="pricing" class="section pricing-section">
@@ -88,7 +92,9 @@ const allCards: PricingCard[] = [marbellaCard, milanoCard].filter(
               {card.sections.map((section, si) => (
                 <div class="pricing-section-wrap">
                   {si > 0 && <div class="pricing-section-divider" />}
-                  <h4 class="pricing-section-title">{section.title}</h4>
+                  {section.title && (
+                    <h4 class="pricing-section-title">{section.title}</h4>
+                  )}
                   {section.routes.map((item, ri) => (
                     <div
                       class={
@@ -97,7 +103,7 @@ const allCards: PricingCard[] = [marbellaCard, milanoCard].filter(
                       }
                     >
                       <span class="pricing-service">{item.label}</span>
-                      <span class="pricing-amount">{item.price}</span>
+                      <span class="pricing-amount">{formatEuro(item.price)}</span>
                     </div>
                   ))}
                 </div>
@@ -112,7 +118,7 @@ const allCards: PricingCard[] = [marbellaCard, milanoCard].filter(
 <style>
   .pricing-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px;
     align-items: start;
   }

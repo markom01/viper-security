@@ -7,52 +7,53 @@ import type { NavLink } from "@garage/shared/types";
 // (items with `children` render as hover dropdowns in shared Nav.astro);
 // `buildFooterNav` flattens the same tree so the two can never drift.
 function navTree(labels: Record<string, string>): NavLink[] {
+  // CMS saves untouched optional label fields as "". Treat those like an
+  // absent override (same rule as resolveLabels) so the defaults render.
+  const label = (key: string, fallback: string): string =>
+    labels[key] || fallback;
+
   return [
     {
-      label: labels["nav.home"] ?? "Home",
+      label: label("nav.home", "Home"),
       href: "/",
       children: [
-        { label: labels["nav.about"] ?? "About", href: "/#about" },
-        { label: labels["nav.services"] ?? "Services", href: "/#services" },
-        { label: labels["nav.fleet"] ?? "Fleet", href: "/#fleet" },
-        { label: labels["nav.stats"] ?? "Why VIPER", href: "/#stats" },
+        { label: label("nav.stats", "Why VIPER"), href: "/#stats" },
         {
-          label: labels["nav.howItWorks"] ?? "How It Works",
-          href: "/#how-it-works",
-        },
-        { label: labels["nav.pricing"] ?? "Pricing", href: "/#pricing" },
-        {
-          label: labels["nav.membership"] ?? "Membership",
+          label: label("nav.membership", "Membership"),
           href: "/#membership",
         },
         {
-          label: labels["nav.ctaBanner"] ?? "First Experience",
+          label: label("nav.ctaBanner", "First Experience"),
           href: "/#first-experience",
         },
-        { label: labels["nav.contact"] ?? "Contact Us", href: "/#contact" },
+        { label: label("nav.contact", "Contact Us"), href: "/#contact" },
         {
-          label: labels["nav.bottomCta"] ?? "Begin Your Journey",
+          label: label("nav.bottomCta", "Begin Your Journey"),
           href: "/#begin-your-journey",
         },
       ],
     },
     {
-      label: labels["nav.services"] ?? "Services",
+      label: label("nav.services", "Services"),
       href: "/services/armored-vehicles",
       children: [
         {
-          label: labels["nav.armoredVehicles"] ?? "Vehicle Armoring",
+          label: label("nav.armoredVehicles", "Vehicle Armoring"),
           href: "/services/armored-vehicles",
         },
         {
-          label: labels["nav.luxuryCarsSale"] ?? "Sale of Luxury Cars",
+          label: label("nav.luxuryCarsSale", "Sale of Luxury Cars"),
           href: "/services/luxury-cars-sale",
         },
       ],
     },
     {
-      label: labels["nav.gallery"] ?? "Gallery",
+      label: label("nav.gallery", "Gallery"),
       href: "/gallery",
+    },
+    {
+      label: label("nav.isiSecurity", "ISI Security"),
+      href: "/services/isi-security",
     },
   ];
 }

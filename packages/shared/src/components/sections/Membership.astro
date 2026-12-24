@@ -8,6 +8,7 @@ interface Props {
 const { tiers, pageContent, note } = Astro.props as Props;
 import STRINGS from "../../config/strings";
 import { resolveLabels } from "../../config/labels";
+import { formatEuro } from "../../lib/price";
 const s = resolveLabels(pageContent, STRINGS);
 ---
 
@@ -43,7 +44,7 @@ const s = resolveLabels(pageContent, STRINGS);
                   >
                     {t.name}
                   </h3>
-                  <div class="memb-price">{t.price}</div>
+                  <div class="memb-price">{formatEuro(t.price)}</div>
                   <div class="memb-per-year">{s.membership.perYear}</div>
                   <ul class="memb-benefits-list">
                     {t.benefits?.map((b: string) => (

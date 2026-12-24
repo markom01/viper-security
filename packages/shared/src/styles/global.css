@@ -572,6 +572,11 @@ blockquote {
 .booking-form-field::placeholder {
   color: var(--colors--slate);
 }
+/* Native select popups inherit :root's dark color-scheme (black panel, dark
+   text). Force light so form selects match the white custom dropdown panels. */
+select.booking-form-field {
+  color-scheme: light;
+}
 .booking-button-wrapper {
   width: 100%;
 }

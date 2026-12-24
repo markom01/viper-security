@@ -144,12 +144,15 @@ export interface BookingRegion {
   label: string;
   short_label?: string;
   region?: string;
+  country?: string;
+  phone?: string;
   services: BookingService[];
 }
 
 export interface BookingData {
-  spain: BookingRegion;
-  italy: BookingRegion;
+  spain?: BookingRegion;
+  italy?: BookingRegion;
+  switzerland?: BookingRegion;
 }
 
 // ----- Pricing card (derived, not from Zod) --------------------------------
@@ -197,6 +200,7 @@ export interface PageContent {
     org_url?: string;
     org_logo?: string;
     org_description?: string;
+    phone?: string;
     phoneSpain?: string;
     phoneItaly?: string;
     phoneSpainWhatsapp?: string;
@@ -237,6 +241,10 @@ export interface PageContent {
   /** Structured footer identity; address lines derive from `map_embed_url`. */
   footer_company_name?: string;
   footer_vat_number?: string;
+  /** Landline rendered as a `tel:` link (jsonld phones render as `wa.me`). */
+  footer_phone?: string;
+  /** Contact address rendered as a `mailto:` link in the footer. */
+  footer_email?: string;
   /** Legacy company/address block rendered under the footer logo.
    *  Used only when neither structured field is set; absent/empty → hidden. */
   footer_company_info?: string;

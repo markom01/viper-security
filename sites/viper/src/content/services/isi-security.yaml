@@ -1,0 +1,86 @@
+title: ISI Security
+slug: isi-security
+description: Investigations, surveillance and protection, valuables transport, security systems and specialist services from our Lugano partner ISI Security SA.
+hero:
+  subtitle: Investigations, surveillance and protection, valuables transport, security systems and specialist services — from our Lugano partner ISI Security SA.
+  cta_text: Request a Consultation
+  tagline: ISI Security
+  image: /images/cms/isi-hero.webp
+form_fields:
+  - label: Service needed
+    placeholder: Select a service...
+    name: service_needed
+    type: select
+    options:
+      - Investigations & Information
+      - Surveillance & Protection
+      - Valuables & Transport
+      - Security Systems
+      - Consulting & Mandates
+      - Trade, Logistics & Services
+    side: ""
+marquee: INVESTIGATIONS · SURVEILLANCE · PROTECTION · SECURITY SYSTEMS
+about_text: ISI Security SA is a Swiss company based in Lugano, active since 2009 in investigation, surveillance and protection. Working alongside VIPER Security, ISI covers the wider security spectrum — from inquiries and personal protection to security systems, trade and logistics. Every mandate is handled with discretion, in accordance with Swiss law, calling on external specialists where needed. Reach the Lugano office at Via Trevano 97, 6900 Lugano — Tel +41 91 941 00 01, isi@isisecurity.ch.
+about_images:
+  - /images/cms/isi-about-lugano.webp
+  - /images/cms/isi-about-event-security.webp
+  - /images/cms/isi-about-close-protection-cars.webp
+include:
+  - title: Investigations & Information
+    text: Inquiries on individuals and legal entities; commercial, financial and economic due diligence; information gathering and defence.
+    image: /images/cms/isi-investigations.webp
+  - title: Surveillance & Protection
+    text: Surveillance, personal escort, and order and security services at public and private events.
+    image: /images/cms/isi-surveillance-protection.webp
+  - title: Valuables & Transport
+    text: Custody and transport of valuables, with escort of persons and goods.
+    image: /images/cms/isi-valuables-transport.webp
+  - title: Security Systems
+    text: Sale, rental and installation of video surveillance systems, alarm systems and anti-interception protection.
+    image: /images/cms/isi-security-systems.webp
+  - title: Consulting & Mandates
+    text: Consulting, assistance, intermediation and representation; seminars, conferences, courses, and administrative or secretarial services for clients and third parties.
+    image: /images/cms/isi-consulting-mandates.webp
+  - title: Trade, Logistics & Services
+    text: Import and export of food and non-food goods, machinery and military equipment; marketing support, event organisation, vehicle rental, VIP chauffeur and luxury transport through VIPER Security, private supercar parking at hotels, general maintenance through external professionals, and search for residential or commercial premises.
+    image: /images/cms/isi-trade-logistics.webp
+stats:
+  heading: Security Beyond the Vehicle
+  subheading: A Lugano partner covering the wider security spectrum.
+  image: /images/cms/isi-stats-operations.webp
+  items:
+    - label: "2009"
+      title: Active in Lugano since
+    - label: "6"
+      title: Service areas covered
+    - label: "1"
+      title: Mandate, handled with discretion
+    - label: 24/7
+      title: Response when it matters
+steps:
+  - title: Tell Us the Requirement
+    description: Share the mandate, event or security need. We assess it and advise on the right approach.
+  - title: Mandate & Planning
+    description: We agree scope and conditions, bringing in external specialists where the task calls for them.
+  - title: Deployment & Follow-Up
+    description: The service is delivered in accordance with Swiss law, with a clear report and follow-up.
+howitworks:
+  heading: How Working With ISI Security Works
+cta:
+  heading: Speak With ISI Security
+  text: Call +41 91 941 00 01 or write to isi@isisecurity.ch. ISI Security SA, Via Trevano 97, 6900 Lugano.
+  image: /images/cms/isi-cta-protection.webp
+bottomcta:
+  heading: Discreet Security, Swiss Standards
+  values:
+    - title: Investigations & Protection
+      text: Inquiries, surveillance, personal escort and event security.
+    - title: Systems & Logistics
+      text: Video surveillance, alarms, valuables transport, trade and specialist services.
+    - title: One Lugano Partner
+      text: Working alongside VIPER Security for transport, armoring and chauffeur needs.
+form_email: isi@isisecurity.ch
+seo:
+  title: ISI Security | VIPER Security
+  description: ISI Security SA, Lugano — investigations, surveillance and protection, valuables transport, security systems and specialist services. Partner of VIPER Security.
+  image: /images/cms/isi-hero.webp

@@ -77,18 +77,6 @@ collections:
                   widget: image,
                   required: false,
                 }
-              - {
-                  name: phone_italy,
-                  label: "Phone (Italy)",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: phone_spain,
-                  label: "Phone (Spain)",
-                  widget: string,
-                  required: false,
-                }
           - label: Services
             name: services
             widget: object
@@ -99,11 +87,7 @@ collections:
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - {
-                      name: region,
-                      label: "Region (Marbella or Milano)",
-                      widget: string,
-                    }
+                  - { name: region, label: Region, widget: string }
                   - { name: title, label: Service Title, widget: string }
                   - { name: description, label: Description, widget: text }
                   - {
@@ -201,7 +185,13 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { name: name, label: Duration, widget: string }
-              - { name: price, label: Price, widget: string }
+              - {
+                  name: price,
+                  label: "Price (EUR)",
+                  widget: number,
+                  value_type: int,
+                  hint: "Enter numbers only, e.g. 120 — the € symbol is shown on the site.",
+                }
 
   - name: membership
     label: VIP Membership
@@ -217,7 +207,13 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { name: name, label: Tier Name, widget: string }
-              - { name: price, label: Annual Price, widget: string }
+              - {
+                  name: price,
+                  label: "Annual Price (EUR)",
+                  widget: number,
+                  value_type: int,
+                  hint: "Enter numbers only, e.g. 1500 — the € symbol is shown on the site.",
+                }
               - {
                   name: hours,
                   label: "Included Hours / Year",
@@ -274,14 +270,8 @@ collections:
                   required: false,
                 }
               - {
-                  name: phoneSpain,
-                  label: "Phone (Spain)",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: phoneItaly,
-                  label: "Phone (Italy)",
+                  name: phone,
+                  label: "Contact Phone",
                   widget: string,
                   required: false,
                 }
@@ -308,8 +298,8 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - label: Spain
-                name: spain
+              - label: Switzerland
+                name: switzerland
                 widget: object
                 fields:
                   - {
@@ -330,43 +320,15 @@ collections:
                       widget: string,
                       required: false,
                     }
-                  - label: Services
-                    name: services
-                    widget: list
-                    summary: "{{fields.name}}"
-                    fields:
-                      - { name: name, label: "Service Name", widget: string }
-                      - label: Routes
-                        name: routes
-                        widget: list
-                        summary: "{{fields.route}}"
-                        fields:
-                          - { name: route, label: Route, widget: string }
-                          - {
-                              name: price,
-                              label: "Price (optional)",
-                              widget: string,
-                              required: false,
-                            }
-              - label: Italy
-                name: italy
-                widget: object
-                fields:
                   - {
-                      name: label,
-                      label: "Region Label",
+                      name: country,
+                      label: "Country Code (ISO 3166-1 alpha-2)",
                       widget: string,
                       required: false,
                     }
                   - {
-                      name: short_label,
-                      label: "Short Region Name",
-                      widget: string,
-                      required: false,
-                    }
-                  - {
-                      name: region,
-                      label: Region,
+                      name: phone,
+                      label: "Region Phone",
                       widget: string,
                       required: false,
                     }
@@ -384,9 +346,11 @@ collections:
                           - { name: route, label: Route, widget: string }
                           - {
                               name: price,
-                              label: "Price (optional)",
-                              widget: string,
+                              label: "Price (EUR, optional)",
+                              widget: number,
+                              value_type: int,
                               required: false,
+                              hint: "Enter numbers only, e.g. 350 — the € symbol is shown on the site.",
                             }
           - label: "Booking Service Form Fields"
             name: service_fields
@@ -500,94 +464,10 @@ collections:
                   required: false,
                 }
           - name: labels
-            label: UI Labels (nav, buttons, headings)
+            label: UI Labels (buttons, headings)
             widget: object
             collapsed: true
             fields:
-              - {
-                  name: nav_home,
-                  label: "Nav: Home",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_about,
-                  label: "Nav: About",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_services,
-                  label: "Nav: Services",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_armoredVehicles,
-                  label: "Nav Service: Vehicle Armoring",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_luxuryCarsSale,
-                  label: "Nav Service: Sale of Luxury Cars",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_fleet,
-                  label: "Nav: Fleet",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_howItWorks,
-                  label: "Nav: How It Works",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_pricing,
-                  label: "Nav: Pricing",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_contact,
-                  label: "Nav: Contact",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_stats,
-                  label: "Nav: Why VIPER (Stats)",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_membership,
-                  label: "Nav: Membership",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_ctaBanner,
-                  label: "Nav: First Experience",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_bottomCta,
-                  label: "Nav: Begin Your Journey",
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: nav_gallery,
-                  label: "Nav: Gallery",
-                  widget: string,
-                  required: false,
-                }
               - {
                   name: gallery_heading,
                   label: "Gallery Heading",
@@ -790,6 +670,30 @@ collections:
               required: false,
             }
           - {
+              name: footer_company_name,
+              label: "Footer Company Name (structured identity block)",
+              widget: string,
+              required: false,
+            }
+          - {
+              name: footer_vat_number,
+              label: "Footer VAT Number",
+              widget: string,
+              required: false,
+            }
+          - {
+              name: footer_phone,
+              label: "Footer Phone (landline, rendered as tel: link)",
+              widget: string,
+              required: false,
+            }
+          - {
+              name: footer_email,
+              label: "Footer Email (rendered as mailto: link)",
+              widget: string,
+              required: false,
+            }
+          - {
               name: fleetHeading,
               label: "Fleet Section Heading",
               widget: string,
@@ -804,7 +708,7 @@ collections:
 
   - name: service
     label: Services
-    description: Only Vehicle Armoring and Sale of Luxury Cars live here and generate detail pages. Chauffeur form fields live under Site Globals → Booking Routes → service_fields.
+    description: "Non-chauffeur service pages (Vehicle Armoring, Sale of Luxury Cars, ISI Security). Chauffeur form fields live under Site Globals → Booking Routes → service_fields."
     folder: sites/viper/src/content/services
     extension: yaml
     create: true
@@ -881,6 +785,12 @@ collections:
               options: [left, right],
               required: false,
             }
+      - {
+          name: form_email,
+          label: "Form Email (opens a mail draft instead of WhatsApp)",
+          widget: string,
+          required: false,
+        }
       - {
           name: marquee,
           label: "Marquee Text",

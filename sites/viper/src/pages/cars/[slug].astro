@@ -1,0 +1,104 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "@garage/shared/layouts/BaseLayout.astro";
+import CarDetail from "@garage/shared/sections/CarDetail.astro";
+import { resolveSiteGlobals } from "@garage/shared/lib/assemble";
+import { resolveServiceFleet } from "@garage/shared/lib/service-fleet";
+import { slugify } from "@garage/shared/lib/slugify";
+import {
+  buildListingDetailPaths,
+  listingDetailPageContent,
+  listingWhatsAppHref,
+  type ListingDetailRouteProps,
+  type ListingDetailSource,
+} from "@garage/shared/lib/listing-detail";
+import { SITE_NAME } from "@garage/shared/config/strings";
+import type { FleetVehicleData } from "@garage/shared/types";
+import { site } from "../../config/site";
+import { buildNav, buildFooterNav } from "../../data/nav";
+
+/**
+ * One static page per listing. Sources mirror the VIPER card lists: the CMS
+ * `currently-selling` collection plus any service `fleet[]` fallback.
+ */
+export async function getStaticPaths() {
+  const [selling, services] = await Promise.all([
+    getCollection("selling"),
+    getCollection("service"),
+  ]);
+
+  const sources: ListingDetailSource[] = [
+    ...selling.map((entry) => ({
+      vehicle: {
+        id: entry.id,
+        collection: "fleet" as const,
+        data: entry.data as FleetVehicleData,
+      },
+      // The currently-selling collection feeds the luxury-cars-sale service.
+      serviceSlug: "luxury-cars-sale",
+    })),
+    // Same resolver as the service pages, so legacy fleet card ids match the
+    // /cars/<slug> href rendered by Fleet/Selling.
+    ...services.flatMap((service) => {
+      const serviceSlug = service.data.slug ?? slugify(service.data.title);
+      return resolveServiceFleet(service.data).map((vehicle) => ({
+        vehicle,
+        serviceSlug,
+      }));
+    }),
+  ];
+
+  return buildListingDetailPaths(sources);
+}
+
+const { vehicle, title, slug, backHref } = Astro.props as ListingDetailRouteProps;
+const d = vehicle.data;
+const siteGlobals = (await getEntry("site", "content"))!.data;
+const homeContent = (await getEntry("home", "content"))!.data;
+
+const resolvedGlobals = resolveSiteGlobals(siteGlobals, SITE_NAME);
+const seoContent = listingDetailPageContent(resolvedGlobals, {
+  vehicle: d,
+  title,
+  siteName: SITE_NAME,
+  defaultThemeColor: site.themeColor,
+});
+
+// Sveltia writes label keys with underscores (nav_contact); normalize to the
+// dot-path form buildNav and shared-section resolveLabels expect.
+const labels: Record<string, string> = Object.fromEntries(
+  Object.entries(seoContent.labels ?? {}).map(([k, v]) => [
+    k.replace(/_/g, "."),
+    String(v),
+  ]),
+);
+const navItems = buildNav(labels);
+const footerItems = buildFooterNav(labels);
+const pageContent = { ...seoContent, labels };
+
+const brandName = homeContent.hero?.brand_name ?? SITE_NAME;
+const whatsappPhone =
+  siteGlobals.jsonld?.phone || siteGlobals.jsonld?.phoneSpain || siteGlobals.footer_phone;
+const primaryImage = d.images?.[0] ?? d.image;
+const waHref = listingWhatsAppHref({
+  phone: whatsappPhone,
+  title,
+  url: `${site.url}/cars/${slug}`,
+});
+---
+
+<BaseLayout
+  pageContent={pageContent}
+  brandName={brandName}
+  ogLocale="en_US"
+  preloadImage={typeof primaryImage === "string" ? primaryImage : undefined}
+  navItems={navItems}
+  footerItems={footerItems}
+>
+  <CarDetail
+    vehicle={vehicle}
+    title={title}
+    backHref={backHref}
+    whatsappHref={waHref}
+  />
+</BaseLayout>

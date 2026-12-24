@@ -34,6 +34,8 @@ interface ServiceOffering {
   include?: { title: string; text: string; image?: string }[];
   hero?: { subtitle?: string; cta_text?: string; tagline?: string; image?: string };
   form_fields?: { label: string; placeholder?: string; name: string; side?: string; type?: string; options?: string[] }[];
+  /** Mail target for the hero form (ISI). Set → submit opens a mail draft. */
+  form_email?: string;
   bottomcta?: { heading?: string; values?: { title: string; text: string }[] };
   /** Per-service overrides for the site-global Stats + CTA sections. */
   stats?: { heading?: string; subheading?: string; image?: string; items?: { label: string; title: string }[] };
@@ -76,6 +78,8 @@ interface Props {
   /** WhatsApp inquiry number for per-card buttons (e.g. "currently selling"
    *  cards). Omitted → cards render no WhatsApp button. */
   whatsappPhone?: string;
+  /** Greeting prefix for the prefilled card WhatsApp message. */
+  whatsappGreeting?: string;
   /** Base path for per-listing detail pages (DBC: "/cars"). Titles link there. */
   detailBase?: string;
   /** HowItWorks steps (site-global, shared with home). */
@@ -108,6 +112,7 @@ const {
   onAuctionHeading,
   onAuctionSubheadline,
   whatsappPhone,
+  whatsappGreeting,
   detailBase,
   howItWorksSteps = [],
   defaultServices,
@@ -186,6 +191,7 @@ const serviceAbout = hasAbout
       phoneSpain={hero.phoneSpain}
       presetService={hero.presetService}
       form_fields={offering.form_fields || []}
+      contactEmail={offering.form_email}
     />
   )
 }
@@ -198,9 +204,9 @@ const serviceAbout = hasAbout
   )
 }
 {hasIncludes ? (
-  <Services pageContent={pageContent} marbella={includes} milano={includes} />
+  <Services pageContent={pageContent} offerings={includes} />
 ) : defaultServices ? (
-  <Services pageContent={pageContent} marbella={defaultServices} milano={defaultServices} />
+  <Services pageContent={pageContent} offerings={defaultServices} />
 ) : null}
 {onAuctionVehicles?.length ? (
   <Selling
@@ -220,6 +226,7 @@ const serviceAbout = hasAbout
     pageContent={pageContent}
     fleetFeatures={fleetFeaturesText}
     whatsappPhone={whatsappPhone}
+    whatsappGreeting={whatsappGreeting}
     detailBase={detailBase}
   />
 ) : hasFleet ? (
