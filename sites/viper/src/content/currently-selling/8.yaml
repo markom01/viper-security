@@ -1,0 +1,12 @@
+vehicle:
+  make: MERCEDES-BENZ
+  model: V250 B6 Armored
+description: V250 B6 Armored
+price: 280000
+images:
+  - /images/cms/IMG_0395.jpeg
+  - /images/cms/IMG_0400.jpeg
+  - /images/cms/IMG_0399.jpeg
+  - /images/cms/IMG_0401.jpeg
+  - /images/cms/IMG_0396.jpeg
+  - /images/cms/IMG_0394.jpeg
